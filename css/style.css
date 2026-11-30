@@ -1147,3 +1147,67 @@ h2.stage-title { font-size: 2.6rem; line-height: 1.15; margin: 0 0 2.5rem; color
   .loss-page > .loss-hero { padding: 2.5rem 0 3rem; }
   .loss-band h2 { font-size: 1.9rem; }
 }
+
+/* Resource Guide (2026-11-29): each category is its own band, heading beside the cards */
+.res-band { padding: 4.5rem 0; scroll-margin-top: 5rem; }
+.res-grid { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 2rem 3.5rem; align-items: start; }
+.res-head { position: sticky; top: 7.5rem; }
+.res-head h2 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.75rem; }
+.res-head h2::after { content: ""; display: block; width: 3rem; height: 3px; margin-top: 0.9rem; background: var(--accent); border-radius: 2px; }
+.res-head p { font-size: 1.1rem; margin: 1rem 0 0; }
+.res-band .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 0; }
+.res-band .card.resource { background: #fff; box-shadow: var(--shadow); }
+.res-band:not(.sand) .card.resource { background: var(--tint); box-shadow: none; }
+.res-band .resource h3 { font-size: 1.45rem; line-height: 1.25; }
+.res-foot { padding: 3rem 0 3.5rem; }
+.res-foot .fine-print { margin: 0 0 0.75rem; }
+.hero-split + .sand .chips { justify-content: flex-start; }
+.hero-split + .sand .chips a { background: #fff; }
+@media (max-width: 60rem) { .res-band .cards { grid-template-columns: 1fr; } }
+@media (max-width: 47.49rem) {
+  .res-band { padding: 3rem 0; }
+  .res-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .res-head { position: static; }
+  .res-head h2 { font-size: 1.9rem; }
+}
+.res-grid { grid-template-columns: 13rem minmax(0, 1fr); gap: 2rem 2.75rem; }
+.res-band .card.resource { font-size: 1.12rem; line-height: 1.5; padding: 1.5rem 1.6rem; }
+.res-band .resource p { margin: 0 0 0.6rem; }
+.res-band .resource .meta { font-size: 1rem; }
+.res-band .card.resource { font-size: 1.15rem; }
+@media (max-width: 47.49rem) { .res-grid { grid-template-columns: 1fr; gap: 1.25rem; } .res-band .card.resource { padding: 1.25rem 1.3rem; } }
+/* Resource Guide category bar that follows the scroll (Amanda asked for one) */
+.res-jump { position: sticky; top: var(--header-h, 7rem); z-index: 20; background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--rule); box-shadow: 0 6px 14px -10px rgba(22,63,66,.35); padding: 0.6rem 0; }
+.res-jump .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0; padding: 0.1rem 0; gap: 0.5rem; }
+.res-jump .chips::-webkit-scrollbar { display: none; }
+.res-jump .chips a { white-space: nowrap; font-size: 1.05rem; padding: 0.35rem 0.95rem; background: #fff; }
+.res-jump .chips a.is-current { background: var(--turquoise); border-color: var(--turquoise); color: #fff; }
+.res-head { top: calc(var(--header-h, 7rem) + 5rem); }
+.res-band { scroll-margin-top: calc(var(--header-h, 7rem) + 4rem); }
+@media (min-width: 70rem) { .res-jump .chips { flex-wrap: wrap; justify-content: center; overflow: visible; } }
+@media (min-width: 70rem) { .res-jump .chips { flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; } }
+.res-jump .chips a { font-size: 1rem; padding: 0.3rem 0.85rem; }
+.res-head { top: calc(var(--header-h, 7rem) + 4.5rem); }
+/* Category bar: chips on wide screens, a dropdown on smaller ones (Amanda: sideways scrolling isn't obvious and may not work well on phones) */
+.res-pick { display: none; align-items: center; gap: 0.75rem; font-size: 1.05rem; color: var(--turquoise-dark); }
+.res-pick span { white-space: nowrap; }
+.res-pick select { flex: 1; min-width: 0; font: inherit; font-size: 1.05rem; color: var(--turquoise-dark); padding: 0.5rem 2.25rem 0.5rem 0.85rem; border: 1px solid var(--turquoise); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f5c60' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 0.75rem; -webkit-appearance: none; appearance: none; }
+.res-jump .chips { flex-wrap: wrap; justify-content: center; overflow: visible; }
+@media (max-width: 64rem) {
+  .res-jump .chips { display: none; }
+  .res-pick { display: flex; max-width: 30rem; margin: 0 auto; }
+}
+.res-jump { transition: top 0.25s ease; }
+@media (prefers-reduced-motion: reduce) { .res-jump { transition: none; } }
+/* Resources: shorter speckled band after the title area (Amanda: spacing and size there were off) */
+.res-hero .pol-hang { margin-bottom: -3.5rem; width: 17rem; }
+.res-hero + .crisis-band { padding: 2.25rem 0 2.25rem; }
+.crisis-band .crisis-note { margin: 0; max-width: 40rem; }
+@media (max-width: 47.49rem) {
+  .res-hero .pol-hang { width: min(13rem, 65%); margin: 0.5rem auto -3rem; }
+  .res-hero + .crisis-band { padding: 4rem 0 2rem; }
+}
+.crisis-note a { white-space: nowrap; }
+.res-hero .lead { max-width: 44rem; }
+.res-hero + .crisis-band { padding: 2.25rem 0; }
+@media (max-width: 47.49rem) { .res-hero + .crisis-band { padding: 2rem 0; } }
