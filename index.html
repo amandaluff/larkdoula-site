@@ -27,7 +27,19 @@
   <!-- The ?v= number makes browsers fetch the newest stylesheet. Raise it whenever css/style.css changes. -->
   <link rel="stylesheet" href="css/style.css?v=104">
 
-  <!-- Structured data: tells search engines what this page is about -->
+  <!-- Structured data: tells search engines what this page is about. First block: the site name Google shows in search results -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://www.larkdoula.com/#website",
+  "name": "Lark Doula",
+  "url": "https://www.larkdoula.com/",
+  "publisher": {
+    "@id": "https://www.larkdoula.com/#business"
+  }
+}
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,6 +48,11 @@
   "additionalType": "https://www.wikidata.org/wiki/Q1251750",
   "name": "Lark Doula",
   "legalName": "Lark Services LLC",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "Wisconsin DFI entity ID",
+    "value": "L085639"
+  },
   "url": "https://www.larkdoula.com/",
   "logo": "https://www.larkdoula.com/images/logo.png",
   "image": "https://www.larkdoula.com/images/amanda-portrait.jpg",
@@ -47,6 +64,11 @@
     "addressLocality": "Milwaukee",
     "addressRegion": "WI",
     "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 42.9956,
+    "longitude": -87.9044
   },
   "areaServed": [
     {
@@ -94,8 +116,24 @@
       "name": "Milwaukee County, Wisconsin"
     }
   ],
+  "knowsLanguage": "English",
   "founder": {
     "@id": "https://www.larkdoula.com/#amanda"
+  },
+  "knowsAbout": [
+    "Birth doula support",
+    "High-risk pregnancy",
+    "NICU support",
+    "Childbirth education",
+    "Breastfeeding and feeding support",
+    "Postpartum support",
+    "Pregnancy loss support",
+    "Abortion support"
+  ],
+  "priceRange": "$270-$2000",
+  "currenciesAccepted": "USD",
+  "hasOfferCatalog": {
+    "@id": "https://www.larkdoula.com/#packages"
   },
   "sameAs": [
     "https://www.bornbir.com/amanda-luff",
@@ -121,14 +159,90 @@
   "url": "https://www.larkdoula.com/#about",
   "image": "https://www.larkdoula.com/images/amanda-seated.jpg",
   "jobTitle": "Birth Doula",
+  "knowsLanguage": "English",
   "hasCredential": [
-    "Certified Birth Doula, Madriella Doula Network",
-    "Certified Postpartum Doula, Madriella Doula Network",
-    "Childbirth Educator Certification, Madriella Doula Network",
-    "Breastfeeding Educator Certification, Madriella Doula Network",
-    "PhD in Public Health, Epidemiology",
-    "MPH in Public Health, Epidemiology",
-    "Trauma-Informed Care, Madriella Doula Network"
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Certified Birth Doula, Madriella Doula Network",
+      "credentialCategory": "certification",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Madriella Doula Network"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Certified Postpartum Doula, Madriella Doula Network",
+      "credentialCategory": "certification",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Madriella Doula Network"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Childbirth Educator Certification, Madriella Doula Network",
+      "credentialCategory": "certification",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Madriella Doula Network"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Breastfeeding Educator Certification, Madriella Doula Network",
+      "credentialCategory": "certification",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Madriella Doula Network"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Trauma-Informed Care, Madriella Doula Network",
+      "credentialCategory": "certificate",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Madriella Doula Network"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "PhD in Public Health, Epidemiology",
+      "credentialCategory": "degree",
+      "recognizedBy": {
+        "@type": "CollegeOrUniversity",
+        "name": "The Ohio State University"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "MPH in Public Health, Epidemiology",
+      "credentialCategory": "degree",
+      "recognizedBy": {
+        "@type": "CollegeOrUniversity",
+        "name": "The Ohio State University"
+      }
+    }
+  ],
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "The Ohio State University"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "NPI",
+    "value": "1366356958"
+  },
+  "knowsAbout": [
+    "Birth doula support",
+    "High-risk pregnancy",
+    "NICU support",
+    "Childbirth education",
+    "Breastfeeding education",
+    "Pregnancy loss support",
+    "Epidemiology",
+    "Public health"
   ],
   "worksFor": {
     "@id": "https://www.larkdoula.com/#business"
@@ -138,48 +252,139 @@
     "https://www.bornbir.com/amanda-luff",
     "https://doulamatch.net/profile/42855/amanda-luff-phd",
     "https://www.hellomeela.com/listing/amanda-luff/",
-    "https://app.okkanti.com/provider/f5cfb8624a456857e26a4c0681874c23"
+    "https://app.okkanti.com/provider/f5cfb8624a456857e26a4c0681874c23",
+    "https://npiregistry.cms.hhs.gov/provider-view/1366356958",
+    "https://www.linkedin.com/in/amanda-luff"
   ]
 }
   </script>
 
-  <!-- Structured data for the Services & Pricing section: packages and prices (change these with the prices in the page) -->
+  <!-- Structured data for the Services & Pricing section: packages and prices, including the NICU starting price and hourly rate (change these with the prices in the page) -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "Doula services",
-  "provider": {
-    "@id": "https://www.larkdoula.com/#business"
-  },
-  "areaServed": "Milwaukee County, Wisconsin",
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Doula packages",
-    "itemListElement": [
+  "@type": "OfferCatalog",
+  "@id": "https://www.larkdoula.com/#packages",
+  "name": "Doula packages and pricing",
+  "url": "https://www.larkdoula.com/#services",
+  "itemListElement": [
       {
         "@type": "Offer",
+        "@id": "https://www.larkdoula.com/#offer-comprehensive",
         "name": "Comprehensive Birth Package",
         "price": "2000",
         "priceCurrency": "USD",
-        "description": "Continuous in-person support during birth; Four prenatal visits; Two postpartum visits; On call from 37 weeks; Unlimited text and phone support. Great for first-time parents, high-risk pregnancies, and anyone who wants more time to get to know each other."
+        "url": "https://www.larkdoula.com/#packages",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@id": "https://www.larkdoula.com/#business"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Milwaukee County, Wisconsin"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Comprehensive Birth Package",
+          "serviceType": "Birth doula",
+          "description": "Continuous in-person support during birth, four prenatal visits, two postpartum visits, on call from 37 weeks, and unlimited text and phone support. Great for first-time parents, high-risk pregnancies, and anyone who wants more time to get to know each other.",
+          "provider": {
+            "@id": "https://www.larkdoula.com/#business"
+          }
+        }
       },
       {
         "@type": "Offer",
+        "@id": "https://www.larkdoula.com/#offer-essential",
         "name": "Essential Birth Package",
         "price": "1600",
         "priceCurrency": "USD",
-        "description": "Continuous in-person support during birth; Two prenatal visits; One postpartum visit; On call from 37 weeks; Unlimited text and phone support. The core birth doula package, great for every kind of birth."
+        "url": "https://www.larkdoula.com/#packages",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@id": "https://www.larkdoula.com/#business"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Milwaukee County, Wisconsin"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Essential Birth Package",
+          "serviceType": "Birth doula",
+          "description": "Continuous in-person support during birth, two prenatal visits, one postpartum visit, on call from 37 weeks, and unlimited text and phone support. The core birth doula package, great for every kind of birth.",
+          "provider": {
+            "@id": "https://www.larkdoula.com/#business"
+          }
+        }
       },
       {
         "@type": "Offer",
+        "@id": "https://www.larkdoula.com/#offer-prenatal-postpartum",
         "name": "Prenatal & Postpartum Package",
         "price": "850",
         "priceCurrency": "USD",
-        "description": "Three prenatal visits, including birth preferences planning; Two postpartum visits; Unlimited text and phone support. Great for people who want individualized education and support before and after birth, but who do not want in-person support at their birth."
+        "url": "https://www.larkdoula.com/#packages",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@id": "https://www.larkdoula.com/#business"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Milwaukee County, Wisconsin"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Prenatal & Postpartum Package",
+          "serviceType": "Prenatal and postpartum doula",
+          "description": "Three prenatal visits, including birth preferences planning, two postpartum visits, and unlimited text and phone support. Great for people who want individualized education and support before and after birth, but who do not want in-person support at their birth.",
+          "provider": {
+            "@id": "https://www.larkdoula.com/#business"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "@id": "https://www.larkdoula.com/#offer-nicu",
+        "name": "NICU Support Plan",
+        "price": "270",
+        "priceSpecification": [
+          {
+            "@type": "PriceSpecification",
+            "minPrice": "270",
+            "priceCurrency": "USD",
+            "description": "Base package: 2 hours of support plus text and phone support"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "60",
+            "priceCurrency": "USD",
+            "unitCode": "HUR",
+            "description": "Additional hours"
+          }
+        ],
+        "priceCurrency": "USD",
+        "url": "https://www.larkdoula.com/#nicu",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@id": "https://www.larkdoula.com/#business"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Milwaukee County, Wisconsin"
+        },
+        "itemOffered": {
+          "@type": "Service",
+          "name": "NICU Support Plan",
+          "serviceType": "NICU doula",
+          "description": "Each support plan is built around the family's needs. The base package includes 2 hours of in-person or virtual support, plus text and phone support. Additional hours are $60 per hour.",
+          "provider": {
+            "@id": "https://www.larkdoula.com/#business"
+          },
+          "url": "https://www.larkdoula.com/nicu-doula"
+        }
       }
-    ]
-  }
+  ]
 }
   </script>
   <!-- Structured data for the FAQ section (keep it the same as the answers in the page) -->
