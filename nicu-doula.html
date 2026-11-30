@@ -32,6 +32,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://www.larkdoula.com/nicu-doula#service",
   "name": "NICU Doula Support",
   "serviceType": "NICU doula",
   "provider": {
@@ -39,7 +40,38 @@
   },
   "areaServed": "Milwaukee County, Wisconsin",
   "url": "https://www.larkdoula.com/nicu-doula",
-  "description": "Support for families before, during, and after a NICU stay, built around each family's needs."
+  "description": "Support for families before, during, and after a NICU admission, built around each family's needs.",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "url": "https://www.larkdoula.com/#nicu",
+    "priceSpecification": {
+      "@type": "PriceSpecification",
+      "minPrice": "270",
+      "priceCurrency": "USD"
+    }
+  }
+}
+  </script>
+  <!-- Structured data: the page path Google can show in search results -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Lark Doula",
+      "item": "https://www.larkdoula.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "NICU Support",
+      "item": "https://www.larkdoula.com/nicu-doula"
+    }
+  ]
 }
   </script>
 

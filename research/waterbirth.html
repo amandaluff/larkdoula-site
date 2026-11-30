@@ -55,6 +55,33 @@
   }
 }
   </script>
+  <!-- Structured data: the page path Google can show in search results -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Lark Doula",
+      "item": "https://www.larkdoula.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Research Corner",
+      "item": "https://www.larkdoula.com/research/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Thinking About a Hospital Waterbirth? What the Evidence Says",
+      "item": "https://www.larkdoula.com/research/waterbirth"
+    }
+  ]
+}
+  </script>
 
   <!-- Google Analytics (the same tag is in every page). The gtag script itself loads once the page has appeared (see the loader below); anything recorded before then waits in dataLayer. -->
   <script>
