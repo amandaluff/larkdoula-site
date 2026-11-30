@@ -25,7 +25,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@500&display=swap"></noscript>
   <!-- The ?v= number makes browsers fetch the newest stylesheet. Raise it whenever css/style.css changes. -->
-  <link rel="stylesheet" href="css/style.css?v=92">
+  <link rel="stylesheet" href="css/style.css?v=103">
 
   <!-- Structured data: tells search engines what this page is about -->
   <script type="application/ld+json">
@@ -84,20 +84,25 @@
   </header>
 
   <main id="main">
-    <section class="page-hero hero-split">
+    <section class="page-hero hero-split res-hero">
       <div class="wrap split-grid">
         <div>
-        <h1>Community Resource Guide</h1>
-        <p class="lead">Local and national support for Milwaukee-area families: mental health, breastfeeding, parenting, NICU families, a new diagnosis, grief and loss, and basic needs.</p>
+          <h1>Community Resource Guide</h1>
+          <p class="lead">Local and national support for Milwaukee-area families: mental health, breastfeeding, parenting, NICU families, a new diagnosis, grief and loss, and basic needs.</p>
         </div>
-        <div class="taped pol-hang"><span class="tape blue tl" aria-hidden="true"></span><span class="tape gold tr" aria-hidden="true"></span><img src="images/client-living-room.jpg" alt="Amanda guiding a pregnant client through a stretch on the living room floor" width="700" height="700"></div>
+        <div class="taped pol-hang"><span class="tape gold tl" aria-hidden="true"></span><span class="tape pale tr" aria-hidden="true"></span><img src="images/community-family.jpg" alt="Amanda, her partner, and their toddler walking hand in hand at a fall community event in a park" width="700" height="700"></div>
       </div>
     </section>
 
-    <section class="sand">
+    <section class="sand crisis-band">
       <div class="wrap">
         <p class="fee-note crisis-note">In a crisis, call or text 988, or call the Milwaukee County Crisis Line at <a href="tel:+14142577222" aria-label="Call the Milwaukee County Crisis Line at (414) 257-7222">(414) 257-7222</a> (24 hours, any age). In an emergency, call 911.</p>
-        <ul class="chips" aria-label="Jump to a category">
+      </div>
+    </section>
+
+    <nav class="res-jump" aria-label="Jump to a category">
+      <div class="wrap">
+        <ul class="chips">
           <li><a href="#maternal-mental-health">Maternal Mental Health</a></li>
           <li><a href="#breastfeeding">Breastfeeding</a></li>
           <li><a href="#parental-support">Parent Support</a></li>
@@ -106,13 +111,25 @@
           <li><a href="#grief-loss">Grief &amp; Loss</a></li>
           <li><a href="#basic-needs-safety">Basic Needs &amp; Safety</a></li>
         </ul>
+        <label class="res-pick"><span>Jump to</span>
+          <select aria-label="Jump to a category">
+          <option value="maternal-mental-health">Maternal Mental Health</option>
+          <option value="breastfeeding">Breastfeeding</option>
+          <option value="parental-support">Parent Support</option>
+          <option value="nicu-families">NICU Families</option>
+          <option value="pediatric-diagnosis">Navigating a Pediatric Diagnosis</option>
+          <option value="grief-loss">Grief &amp; Loss</option>
+          <option value="basic-needs-safety">Basic Needs &amp; Safety</option>
+          </select>
+        </label>
       </div>
-    </section>
+    </nav>
 
-    <section>
-      <div class="wrap">
-        <div class="resource-group" id="maternal-mental-health">
+    <section class="res-band" id="maternal-mental-health">
+      <div class="wrap res-grid">
+        <div class="res-head">
           <h2>Maternal Mental Health</h2>
+        </div>
           <div class="cards">
             <!-- To add a listing, copy this whole "card resource" block and edit it -->
             <div class="card resource">
@@ -132,9 +149,14 @@
               <p class="meta"><strong>Phone:</strong> <a href="tel:+18338526262" aria-label="Call National Maternal Mental Health Hotline at 1-833-TLC-MAMA (1-833-852-6262)">1-833-TLC-MAMA (1-833-852-6262)</a>, call or text</p>
             </div>
           </div>
-        </div>
-        <div class="resource-group" id="breastfeeding">
+      </div>
+    </section>
+
+    <section class="res-band sand" id="breastfeeding">
+      <div class="wrap res-grid">
+        <div class="res-head">
           <h2>Breastfeeding</h2>
+        </div>
           <div class="cards">
             <!-- To add a listing, copy this whole "card resource" block and edit it -->
             <div class="card resource">
@@ -149,9 +171,14 @@
               <p class="meta"><strong>Address:</strong> 619 W Walnut St, Milwaukee, WI 53212<br><strong>Phone:</strong> <a href="tel:+14142076728" aria-label="Call African American Breastfeeding Network at (414) 207-6728">(414) 207-6728</a></p>
             </div>
           </div>
-        </div>
-        <div class="resource-group" id="parental-support">
+      </div>
+    </section>
+
+    <section class="res-band" id="parental-support">
+      <div class="wrap res-grid">
+        <div class="res-head">
           <h2>Parent Support</h2>
+        </div>
           <div class="cards">
             <!-- To add a listing, copy this whole "card resource" block and edit it -->
             <div class="card resource">
@@ -160,9 +187,14 @@
               <p class="meta"><strong>Phone:</strong> <a href="tel:+14146710566" aria-label="Call The Parenting Network Milwaukee at (414) 671-0566">(414) 671-0566</a> (Parent Helpline)</p>
             </div>
           </div>
-        </div>
-        <div class="resource-group" id="nicu-families">
+      </div>
+    </section>
+
+    <section class="res-band sand" id="nicu-families">
+      <div class="wrap res-grid">
+        <div class="res-head">
           <h2>NICU Families</h2>
+        </div>
           <div class="cards">
             <!-- To add a listing, copy this whole "card resource" block and edit it -->
             <div class="card resource">
@@ -181,9 +213,14 @@
               <p class="meta"><strong>Address:</strong> 8948 Watertown Plank Road, Milwaukee, WI 53226<br><strong>Phone:</strong> <a href="tel:+14144755333" aria-label="Call Ronald McDonald House Charities Eastern Wisconsin at (414) 475-5333">(414) 475-5333</a></p>
             </div>
           </div>
-        </div>
-        <div class="resource-group" id="pediatric-diagnosis">
+      </div>
+    </section>
+
+    <section class="res-band" id="pediatric-diagnosis">
+      <div class="wrap res-grid">
+        <div class="res-head">
           <h2>Navigating a Pediatric Diagnosis</h2>
+        </div>
           <div class="cards">
             <!-- To add a listing, copy this whole "card resource" block and edit it -->
             <div class="card resource">
@@ -204,10 +241,15 @@
               <p class="meta"><strong>Phone:</strong> <a href="tel:+14142896799" aria-label="Call Milwaukee County Birth to 3 at (414) 289-6799">(414) 289-6799</a> for referrals, Monday to Friday (Spanish available)</p>
             </div>
           </div>
-        </div>
-        <div class="resource-group" id="grief-loss">
+      </div>
+    </section>
+
+    <section class="res-band sand" id="grief-loss">
+      <div class="wrap res-grid">
+        <div class="res-head">
           <h2>Grief &amp; Loss</h2>
           <p>Lark Doula also offers <a href="pregnancy-loss-and-abortion-support#loss">doula support for pregnancy and infant loss</a> at no cost.</p>
+        </div>
           <div class="cards">
             <!-- To add a listing, copy this whole "card resource" block and edit it -->
             <div class="card resource">
@@ -222,10 +264,14 @@
               <p class="meta"><strong>Phone:</strong> <a href="tel:+19205611600" aria-label="Call Wisconsin Center for Stillbirth and Infant Death at (920) 561-1600">(920) 561-1600</a><br><strong>Email:</strong> <a href="mailto:wicsid@starlegacyfoundation.org">wicsid@starlegacyfoundation.org</a></p>
             </div>
           </div>
-        </div>
+      </div>
+    </section>
 
-        <div class="resource-group" id="basic-needs-safety">
+    <section class="res-band" id="basic-needs-safety">
+      <div class="wrap res-grid">
+        <div class="res-head">
           <h2>Basic Needs &amp; Safety</h2>
+        </div>
           <div class="cards">
             <!-- To add a listing, copy this whole "card resource" block and edit it -->
             <div class="card resource">
@@ -271,9 +317,13 @@
               <p class="meta"><strong>Phone:</strong> <a href="tel:+18336333222" aria-label="Call A Better Balance at 1-833-NEED-ABB (1-833-633-3222)">1-833-NEED-ABB (1-833-633-3222)</a></p>
             </div>
           </div>
-        </div>
+      </div>
+    </section>
+
+    <section class="res-foot sand">
+      <div class="wrap w-48 center">
         <p class="fine-print">Please reach out to <a href="mailto:amanda@larkdoula.com">amanda@larkdoula.com</a> to update an existing listing, or to discuss whether your organization would be a good fit to add to this page.</p>
-        <p class="fine-print" style="margin-top: 0"><em>Inclusion on this list does not constitute an endorsement or recommendation. Resources are provided for informational purposes only.</em></p>
+        <p class="fine-print"><em>Inclusion on this list does not constitute an endorsement or recommendation. Resources are provided for informational purposes only.</em></p>
       </div>
     </section>
   </main>
@@ -311,5 +361,38 @@
       <p class="copyright">&copy; 2026 Lark Services LLC | <a href="privacy">Privacy notice</a></p>
     </div>
   </footer>
+  <script>
+    // Resource Guide: keep the category bar below the site header, and mark the category in view
+    (function () {
+      var root = document.documentElement, header = document.querySelector('.site-header');
+      function setH() { var pos = getComputedStyle(header).position; var shown = (pos === 'sticky' || pos === 'fixed') && !header.classList.contains('nav-hidden'); root.style.setProperty('--header-h', (shown ? header.offsetHeight : 0) + 'px'); }
+      setH(); window.addEventListener('resize', setH);
+      // On phones the site menu hides while scrolling down; move the bar up with it
+      if ('MutationObserver' in window) new MutationObserver(setH).observe(header, { attributes: true, attributeFilter: ['class'] });
+      // Links from other pages (like resources#nicu-families) land correctly once photos and fonts have loaded
+      window.addEventListener('load', function () {
+        var t = location.hash && document.getElementById(location.hash.slice(1));
+        if (t) t.scrollIntoView();
+      });
+      var links = document.querySelectorAll('.res-jump a');
+      var pick = document.querySelector('.res-pick select');
+      if (pick) pick.addEventListener('change', function () {
+        var t = document.getElementById(pick.value);
+        if (t) { t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#' + pick.value); }
+      });
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (a) {
+            var on = a.getAttribute('href') === '#' + e.target.id;
+            a.classList.toggle('is-current', on);
+            if (on && pick) pick.value = e.target.id;
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('.res-band').forEach(function (sec) { io.observe(sec); });
+    })();
+  </script>
 </body>
 </html>
