@@ -13,6 +13,11 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Never let the browser reuse a saved copy, so the preview always shows the current files
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def translate_path(self, path):
         # GitHub Pages serves /about from about.html; do the same here
         full = super().translate_path(path)
