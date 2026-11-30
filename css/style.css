@@ -1,7 +1,8 @@
 /* Lark Doula - site styles
-   Garamond headings to match the logo, a clean sans-serif for reading,
-   white and pale teal with deep turquoise and a little marigold.
-   To retune the palette, change the variables below. */
+   EB Garamond for everything, with Dancing Script for handwritten touches.
+   White and pale blue with deep blue and a little marigold.
+   To retune the palette, change the variables below.
+   The 2026-11 redesign rules are near the end of this file. */
 :root {
   --ink: #2b2927;          /* body text */
   --muted: #566664;        /* secondary text */
@@ -46,7 +47,7 @@ p { margin: 0 0 1em; }
 .skip-link { position: absolute; left: -999px; top: 0; background: var(--turquoise); color: #fff; padding: 0.5rem 1rem; z-index: 100; }
 .skip-link:focus { left: 0; }
 
-.wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+.wrap { width: min(100% - 4rem, 70rem); margin-inline: auto; }
 .wrap.narrow { width: min(100% - 2.5rem, 44rem); }
 section { padding: clamp(1.5rem, 2.5vw, 2rem) 0; }
 .sand { background: var(--tint); }
@@ -84,7 +85,7 @@ section { padding: clamp(1.5rem, 2.5vw, 2rem) 0; }
 .nav-bar ul a { display: inline-block; font-size: 1rem; font-weight: 500; color: var(--ink); text-decoration: none; padding: 0.35rem 0; border-bottom: 2px solid transparent; }
 .nav-bar ul a:hover { color: var(--turquoise); }
 .nav-bar ul a[aria-current] { color: var(--turquoise); border-bottom-color: var(--accent); }
-@media (max-width: 52rem) {
+@media (max-width: 47.49rem) {
   .site-header { position: static; }
   .nav-bar { gap: 0.25rem 0.5rem; }
   .nav-bar ul { gap: 0.1rem 1.25rem; }
@@ -96,7 +97,7 @@ section { padding: clamp(1.5rem, 2.5vw, 2rem) 0; }
 /* Home hero */
 .home-hero { padding: clamp(1.75rem, 3.5vw, 2.75rem) 0 clamp(1.5rem, 2.5vw, 2rem); background: var(--paper); }
 .hero-grid { display: grid; gap: 2.5rem 4rem; align-items: center; }
-@media (min-width: 54rem) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; } }
+@media (min-width: 47.5rem) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; } }
 .hero-photo { margin: 0; position: relative; max-width: 26rem; justify-self: center; }
 .hero-photo::before { content: ""; position: absolute; inset: 1.25rem -1.25rem -1.25rem 1.25rem; border-radius: 12rem 12rem var(--radius) var(--radius); background: var(--turquoise); opacity: 0.14; }
 .hero-photo img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12rem 12rem var(--radius) var(--radius); }
@@ -116,7 +117,7 @@ section { padding: clamp(1.5rem, 2.5vw, 2rem) 0; }
 
 /* Two-column layouts */
 .two-col { display: grid; gap: 2rem 4rem; align-items: start; }
-@media (min-width: 50rem) {
+@media (min-width: 47.5rem) {
   .two-col { grid-template-columns: 1fr 1.4fr; }
   .two-col.even { grid-template-columns: 1fr 1fr; }
   .two-col.wide-left { grid-template-columns: 1.4fr 1fr; }
@@ -148,8 +149,8 @@ li::marker { color: var(--accent); }
 .package-group { display: grid; gap: 2rem 3.5rem; align-items: start; }
 .package-group + .package-group { margin-top: clamp(2rem, 4vw, 2.75rem); }
 /* Package photo stays beside the packages on mid-size screens, like the NICU page photos; stacks on phones */
-@media (min-width: 40rem) { .package-group { grid-template-columns: minmax(13rem, 0.8fr) 1.2fr; gap: 2rem 2.25rem; } }
-@media (min-width: 54rem) { .package-group { grid-template-columns: 0.9fr 1.1fr; gap: 2rem 3.5rem; } }
+@media (min-width: 47.5rem) { .package-group { grid-template-columns: minmax(13rem, 0.8fr) 1.2fr; gap: 2rem 2.25rem; } }
+@media (min-width: 47.5rem) { .package-group { grid-template-columns: 0.9fr 1.1fr; gap: 2rem 3.5rem; } }
 .package-group .photo img { aspect-ratio: 4 / 3; object-fit: cover; }
 .package-group .photo h2, .package-group .photo .group-title { margin: 1.25rem 0 0; }
 .package-note { max-width: 22rem; margin: 1.5rem 0 0; padding-left: 1rem; border-left: 2px solid var(--accent); font-size: 1.25rem; line-height: 1.5; }
@@ -224,7 +225,7 @@ li::marker { color: var(--accent); }
 .booking-grid { display: grid; gap: 2rem; align-items: start; }
 /* The calendar stays narrow (under about 600px) so Google shows the month on top and the times below it */
 .booking-grid > :first-child { max-width: 30rem; }
-@media (min-width: 54rem) { .booking-grid { grid-template-columns: 30rem minmax(0, 1fr); gap: 2rem 3rem; } }
+@media (min-width: 47.5rem) { .booking-grid { grid-template-columns: 30rem minmax(0, 1fr); gap: 2rem 3rem; } }
 .booking-embed { padding: 0; overflow: hidden; }
 .booking-embed iframe { display: block; width: 100%; height: 90rem; border: 0; }  /* tall enough for a full weekday of times without scrolling inside the box */
 .booking .note { margin: 0.75rem 0 0; }
@@ -258,7 +259,7 @@ li::marker { color: var(--accent); }
 /* Photo beside a page heading (NICU and high-risk pages) */
 /* Photos marked "compact" stay small when the page is a single column (NICU page) */
 .photo.compact { max-width: 28rem; }
-@media (max-width: 54rem) {
+@media (max-width: 47.49rem) {
   .photo.compact { max-width: 16rem; }
 }
 /* "offset" adds the same tinted rectangle behind a photo as the hero image */
@@ -270,7 +271,7 @@ li::marker { color: var(--accent); }
 .feature-card h2, .feature-card h3 { margin-top: 0; margin-bottom: 0.6rem; }
 .flow > .feature-card:first-child { margin-top: 0; }
 .feature-card p { margin: 0; }
-@media (min-width: 40rem) { .feature-card { grid-template-columns: 13rem 1fr; } }
+@media (min-width: 47.5rem) { .feature-card { grid-template-columns: 13rem 1fr; } }
 
 /* Icons */
 .icon { width: 2.5rem; height: 2.5rem; padding: 0.55rem; margin-bottom: 1rem; border-radius: 50%; background: var(--tint); fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -285,7 +286,7 @@ li::marker { color: var(--accent); }
 /* Portrait beside a short personal note */
 .story { display: grid; gap: 2rem 3rem; align-items: center; }
 .story img { width: 11rem; height: 11rem; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255, 255, 255, 0.2); }
-@media (min-width: 44rem) { .story { grid-template-columns: auto 1fr; } }
+@media (min-width: 47.5rem) { .story { grid-template-columns: auto 1fr; } }
 .band .arrow-link { color: #fff; }
 .band .card { color: var(--ink); text-decoration: none; }
 .band .card .arrow-link { color: var(--turquoise); }
@@ -297,13 +298,13 @@ li::marker { color: var(--accent); }
 
 /* Long-form service pages: one flowing column with a contact card alongside */
 .flow-layout { display: grid; gap: 1.5rem 5rem; align-items: start; }
-@media (min-width: 60rem) { .flow-layout { grid-template-columns: minmax(0, 1fr) 21rem; } }
+@media (min-width: 47.5rem) { .flow-layout { grid-template-columns: minmax(0, 1fr) 21rem; } }
 .flow { max-width: 42rem; }
 .flow h2 { margin-top: 1.1em; font-size: clamp(1.8rem, 3vw, 2.2rem); }
 .flow h2:first-child { margin-top: 0; }
 
 .aside-card { gap: 0; }
-@media (min-width: 60rem) { .aside-card { position: sticky; top: 6.5rem; } }
+@media (min-width: 47.5rem) { .aside-card { position: sticky; top: 6.5rem; } }
 .aside-card h2 { font-size: 1.8rem; }
 .aside-card .button { text-align: center; }
 .aside-card .phone { font-size: 0.95rem; color: var(--muted); text-align: center; margin: 0.75rem 0 0; }
@@ -312,7 +313,7 @@ li::marker { color: var(--accent); }
 .price-list .price { font-weight: 600; color: var(--turquoise); white-space: nowrap; }
 
 .icon-list { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 1.25rem 2rem; }
-@media (min-width: 40rem) { .icon-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 47.5rem) { .icon-list { grid-template-columns: 1fr 1fr; } }
 .icon-list li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
 .icon-list .icon { margin: 0; }
 .icon-list strong { color: var(--turquoise-dark); }
@@ -323,7 +324,7 @@ li::marker { color: var(--accent); }
 .story-quote img { width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; }
 
 .do-dont { display: grid; gap: 1.5rem 2.5rem; margin-top: 1.25rem; }
-@media (min-width: 40rem) { .do-dont { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 47.5rem) { .do-dont { grid-template-columns: 1fr 1fr; } }
 .do-dont h3 { display: flex; align-items: center; gap: 0.75rem; font-size: 1.45rem; }
 .do-dont .icon { margin: 0; flex: none; }
 .do-dont p { margin: 0; }
@@ -348,11 +349,11 @@ li::marker { color: var(--accent); }
 .birds.light { filter: brightness(0) invert(1); opacity: 0.7; }
 .birds.left { margin-left: 0; }
 /* Tall Meet Amanda photos: keep them a moderate size when the columns stack on smaller screens */
-@media (max-width: 49.99rem) { .photo.portrait { max-width: 19rem; margin-inline: auto; } }
+@media (max-width: 47.49rem) { .photo.portrait { max-width: 19rem; margin-inline: auto; } }
 /* Photos beside text: keep them a moderate size when the columns stack (Services packages on phones) */
-@media (max-width: 53.99rem) { .package-group .photo img { max-width: 22rem; } }
+@media (max-width: 47.49rem) { .package-group .photo img { max-width: 22rem; } }
 /* Phones: heading, then the packages, then the link and note. The photo stays as a short banner on top. */
-@media (max-width: 39.99rem) {
+@media (max-width: 47.49rem) {
   .package-group { gap: 0; }
   .package-group .photo { display: contents; }
   .package-group .photo img { order: 1; max-width: none; aspect-ratio: 16 / 9; }
@@ -362,7 +363,7 @@ li::marker { color: var(--accent); }
   .package-group .photo > .package-note { order: 5; }
 }
 /* Price on its own line under the package name until the cards are wide enough to fit both. */
-@media (max-width: 53.99rem) {
+@media (max-width: 47.49rem) {
   .package h3 { display: block; }
   .package .price { display: block; margin-top: 0.25rem; }
 }
@@ -391,7 +392,7 @@ h1.kicker, .home-hero h1.kicker { font-family: var(--sans); font-size: 0.85rem; 
 .subtitle { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--turquoise); margin: -0.25rem 0 1rem; }
 .home-hero .actions { margin-bottom: 1.25rem; }
 /* Phones and tablets: the photo comes right after the greeting instead of below all the text */
-@media (max-width: 53.99rem) {
+@media (max-width: 47.49rem) {
   .home-hero .hero-grid { gap: 0; }
   .home-hero .hero-grid > div { display: contents; }
   .home-hero .hero-grid > div > * { order: 3; }
@@ -399,7 +400,7 @@ h1.kicker, .home-hero h1.kicker { font-family: var(--sans); font-size: 0.85rem; 
   .home-hero .hero-photo { order: 2; max-width: 15rem; justify-self: start; margin: 0.5rem 0 2.25rem; }
 }
 /* Phones: a smaller photo sits beside the greeting, so the intro starts on the first screen */
-@media (max-width: 39.99rem) {
+@media (max-width: 47.49rem) {
   .home-hero .hero-grid { grid-template-columns: 1fr 7.5rem; column-gap: 1.5rem; }
   .home-hero .hero-grid > div > * { grid-column: 1 / -1; }
   .home-hero .hero-grid > div > .display { grid-column: 1; align-self: center; margin: 0 0 1.5rem; font-size: 2.05rem; }
@@ -456,9 +457,9 @@ h1.kicker, .home-hero h1.kicker { font-family: var(--sans); font-size: 0.85rem; 
 .brand img { height: 5.5rem; }
 .site-footer { font-size: 1.2rem; }
 html { scroll-padding-top: 7.5rem; }
-@media (min-width: 50rem) { .sticky { top: 8rem; } }
-@media (min-width: 60rem) { .aside-card { top: 8rem; } }
-@media (max-width: 52rem) {
+@media (min-width: 47.5rem) { .sticky { top: 8rem; } }
+@media (min-width: 47.5rem) { .aside-card { top: 8rem; } }
+@media (max-width: 47.49rem) {
   .brand img { height: 3.75rem; }
   .nav-bar ul { gap: 0.1rem 1.4rem; }
   .nav-bar ul a { font-size: 1.3rem; }
@@ -520,16 +521,16 @@ h3, .package h3, .resource h3, .article-card h3, .offers h3, .do-dont h3, .faq s
 .nav-bar a.button.header-contact { font-size: 1.4rem; font-weight: 500; color: #fff; padding: 0.35rem 1.3rem 0.45rem; border: 1.5px solid var(--turquoise); border-radius: 999px; }
 .nav-bar a.button.header-contact:hover { color: #fff; background: var(--turquoise-dark); border-color: var(--turquoise-dark); }
 .nav-bar a.button.header-contact[aria-current="page"] { color: #fff; border-color: var(--turquoise); background: var(--turquoise-dark); }
-@media (max-width: 52rem) { .nav-bar a.button.header-contact { font-size: 1.3rem; } }
+@media (max-width: 47.49rem) { .nav-bar a.button.header-contact { font-size: 1.3rem; } }
 
 
 /* Narrower windows: the menu gets its own row under the logo, Contact stays in the corner */
-@media (max-width: 60rem) {
+@media (max-width: 47.49rem) {
   .nav-bar { grid-template-areas: "brand contact" "nav nav"; }
   .nav-bar nav { justify-self: start; }
 }
 /* The header is taller in this range, so jump links stop a little lower */
-@media (min-width: 52.01rem) and (max-width: 60rem) { html { scroll-padding-top: 9.5rem; } }
+@media (min-width: 999rem) { html { scroll-padding-top: 9.5rem; } }
 
 /* Studies from My Posts (/studies): a small square post image beside each study, kept beside the text down to phone width */
 .study-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; max-width: 52rem; }
@@ -541,7 +542,7 @@ h3, .package h3, .resource h3, .article-card h3, .offers h3, .do-dont h3, .faq s
 .study p { margin: 0 0 0.6rem; }
 .study .eyebrow { margin-bottom: 0.3rem; }
 .study .source { font-size: 1.05rem; color: var(--ink); }
-@media (min-width: 40rem) {
+@media (min-width: 47.5rem) {
   .study { grid-template-columns: 9rem 1fr; grid-template-areas: "img head" "img body"; align-items: start; gap: 0.75rem 1.75rem; padding: 1.75rem; }
   .study h2 { font-size: 1.7rem; }
 }
@@ -574,14 +575,14 @@ body, .lead, .page-hero .lead, .closing .lead, .card, .card ul, .package li, .fa
 h1.kicker, .home-hero h1.kicker, .eyebrow, .article .eyebrow, .author-box .eyebrow,
 .site-footer h2, .contact-list span { font-size: 1.15rem; }
 .nav-bar ul a, .nav-bar a.button.header-contact, .button.small.header-contact { font-size: 1.35rem; }
-@media (max-width: 52rem) { .nav-bar ul a, .nav-bar a.button.header-contact { font-size: 1.35rem; } }
+@media (max-width: 47.49rem) { .nav-bar ul a, .nav-bar a.button.header-contact { font-size: 1.35rem; } }
 h3, .resource h3, .article-card h3, .faq summary, .price, .package .price, .price-list .price,
 .contact-list a, .package-note strong, .paper-list a, .paper-list .paper-title, .study h2,
 .side-heading, .site-footer .name, .creds strong, .steps h3, .do-dont h3, .link-list a,
 #my-research h3, .pull, .story-quote blockquote { font-size: 1.5rem; }
 h2, .flow h2, .aside-card h2, .icon-cards .card h2, .resource-group h2, .article h2,
 .inquiry-form h2, .package-group .photo h2, .package-group h2 { font-size: clamp(1.8rem, 3vw, 2.2rem); }
-@media (min-width: 40rem) { .study h2 { font-size: 1.5rem; } }
+@media (min-width: 47.5rem) { .study h2 { font-size: 1.5rem; } }
 /* Package cards and the credentials list keep their tighter line spacing */
 .package li, .package .package-fit, .cred-list li { line-height: 1.35; }
 /* Headings inside cards and in the single-column page body (NICU and high-risk pages)
@@ -593,7 +594,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .button:focus-visi
 
 /* Footer (2026-10-28): brand and service area, contact, and pages in two short columns */
 .site-footer { padding: 2.5rem 0 1.5rem; }
-@media (min-width: 54rem) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+@media (min-width: 47.5rem) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
 .site-footer .footer-area { margin-top: 0.75rem; color: #c3d3d0; max-width: 26rem; }
 .footer-pages ul { columns: 2; column-gap: 2rem; }
 .footer-pages li { break-inside: avoid; }
@@ -606,7 +607,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .button:focus-visi
 /* Pages where the contact card should come right after the intro on phones
    (pregnancy loss and abortion support page). On computers it sits beside the text as usual. */
 .split-aside > .aside-card { max-width: 42rem; } /* same width as the text when it sits between paragraphs */
-@media (min-width: 60rem) {
+@media (min-width: 47.5rem) {
   .split-aside > .flow:first-child { grid-column: 1; grid-row: 1; }
   .split-aside > .aside-card { grid-column: 2; grid-row: 1 / span 2; }
   .split-aside > .flow:last-child { grid-column: 1; grid-row: 2; }
@@ -630,11 +631,519 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .button:focus-visi
 /* Phones and narrow windows: the menu is pinned too, but slides out of the way while you
    scroll down and comes back as soon as you scroll up (js/site.js adds .nav-hidden).
    Jump links stop just below the top of the screen, since the menu is hidden after a jump. */
-@media (max-width: 52rem) {
+@media (max-width: 47.49rem) {
   .site-header { position: sticky; top: 0; transition: transform 0.25s ease; }
   .site-header.nav-hidden { transform: translateY(-100%); }
   html { scroll-padding-top: 1rem; }
 }
-@media (max-width: 52rem) and (prefers-reduced-motion: reduce) {
+@media (max-width: 47.49rem) and (prefers-reduced-motion: reduce) {
   .site-header { transition: none; }
+}
+
+/* ===== 2026-11 redesign =====
+   Added on top of the styles above: fluid scaling, polaroids, texture, soft shapes,
+   the new home page sections, and the handwritten headings. */
+
+/* Everything scales together with the window, then holds at phone size */
+html { font-size: clamp(14px, 1.111vw, 18px); }
+@media (max-width: 47.49rem) { html { font-size: 16px; } }
+
+/* Taped polaroids (the three client photos) */
+.taped { position: absolute; z-index: 3; margin: 0; background: #fff; padding: 0.55rem 0.55rem 2.1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 14px 30px rgba(22,63,66,.22); }
+.taped img, .package-group .photo .taped img { width: 100%; max-width: none; order: 0; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 0; box-shadow: none; }
+.tape { position: absolute; z-index: 2; width: 6rem; height: 1.6rem; top: -0.8rem; left: 50%; margin-left: -3rem;
+  clip-path: polygon(3% 0, 97% 4%, 100% 24%, 97% 48%, 100% 72%, 96% 100%, 4% 96%, 0 76%, 3% 50%, 0 26%); }
+.tape.gold { background: rgba(227,163,28,.75); }
+.tape.blue { background: rgba(31,92,96,.55); }
+.tape.coral { background: rgba(224,122,95,.65); }
+.tape.pale { background: rgba(190,214,211,.95); }
+.tape.tl { left: -1rem; top: 0.35rem; margin: 0; transform: rotate(-38deg); }
+.tape.tr { left: auto; right: -1rem; top: 0.35rem; margin: 0; transform: rotate(38deg); }
+
+/* FAQ: hospital polaroid fills the space under the heading */
+.pol-faq { position: relative; width: min(20rem, 85%); margin: 2.5rem 0 0 0.5rem; transform: rotate(3deg); }
+
+
+/* Services: heading row with the living room polaroid, then the package cards */
+.svc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 4rem; align-items: center; margin-bottom: 2.5rem; }
+.svc-head .lead { margin-bottom: 0.75rem; }
+.svc-head p:last-child { margin: 0; }
+.pol-pkg { position: relative; width: 19rem; margin-right: 1.5rem; transform: rotate(3deg); }
+.pk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.pk { display: flex; flex-direction: column; background: #fff; border: 1px solid #d5e3e1; border-radius: var(--radius); padding: 2rem 1.75rem; box-shadow: var(--shadow); }
+.pk h3 { margin: 0 0 0.5rem; }
+.pk .pk-price { font-family: var(--serif); font-size: 3rem; line-height: 1; color: var(--turquoise); margin: 0 0 1rem; }
+.pk > p { font-size: 1.2rem; }
+.pk ul { list-style: none; margin: auto 0 0; padding: 1.1rem 0 0; border-top: 1px solid #d5e3e1; }
+.pk li, .pk-nicu li { position: relative; padding: 0.3rem 0 0.3rem 1.6rem; font-size: 1.2rem; line-height: 1.35; }
+.pk li::before, .pk-nicu li::before { content: ""; position: absolute; left: 0; top: 0.7rem; width: 0.8rem; height: 0.42rem; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+.pk li a { color: inherit; }
+.pk.feature { background: var(--turquoise); border-color: var(--turquoise); color: #dbe8e6; }
+.pk.feature h3, .pk.feature .pk-price, .pk.feature li a { color: #fff; }
+.pk.feature ul { border-top-color: rgba(255,255,255,.25); }
+.pk-nicu { margin-top: 1.5rem; background: var(--turquoise-dark); color: #dbe8e6; border-radius: var(--radius); padding: 2.25rem 2.5rem; }
+.pk-nicu h3 { color: #fff; font-size: 2rem; margin: 0 0 0.4rem; }
+.pk-nicu .pk-plan { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.8rem 0; margin: 0.5rem 0 1rem; border-top: 1px solid rgba(255,255,255,.2); border-bottom: 1px solid rgba(255,255,255,.2); }
+.pk-nicu .pk-plan span:first-child { font-size: 1.3rem; color: #fff; }
+.pk-nicu .pk-price { font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: #fff; }
+.pk-nicu p { font-size: 1.2rem; }
+.pk-nicu ul { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 1.5rem; }
+.pk-nicu a { color: #fff; }
+.pk-extra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem 3rem; align-items: start; margin-top: 2.25rem; }
+.pk-extra .package-note, .pk-extra .fee-note { margin: 0; max-width: none; }
+.loss-link { margin: 1.5rem 0 0; }
+
+/* NICU card: NICU family polaroid on the right */
+.pk-nicu { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 3.5rem; align-items: center; }
+.pol-nicu { position: relative; width: 17rem; margin-right: 1rem; transform: rotate(-3deg); }
+
+/* Hero: the tinted shape behind the arch matches the photo's size and shape, and the caption sits below it */
+.home-hero .hero-photo::before { inset: 1.25rem -1.25rem auto 1.25rem; height: auto; aspect-ratio: 4 / 5; }
+.home-hero .hero-photo figcaption { font-size: 1.5rem; margin-top: 2.5rem; }
+
+/* Areas of Support: birth ball polaroid on the left, cards on the right */
+.offer-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem 2.5rem; align-items: center; }
+.offer-grid .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pol-offer { position: relative; width: 15rem; margin-left: 0.5rem; transform: rotate(-3deg); }
+
+/* Closing band: Hoan Bridge photo under a blue overlay */
+.photo-band { position: relative; overflow: hidden; padding: 6rem 0; background: var(--turquoise-dark); color: #fff; }
+.photo-band .band-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.photo-band::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(16,47,49,.92) 0%, rgba(16,47,49,.78) 50%, rgba(16,47,49,.35) 100%); }
+.photo-band .wrap { position: relative; z-index: 2; }
+.photo-band h2 { color: #fff; }
+.photo-band p { max-width: 34rem; color: #e4efed; }
+
+/* Meet Amanda: birth ball polaroid hangs off the top right corner of the credentials card */
+.about-text { position: relative; }
+.pol-about { width: 13rem; top: -6.5rem; right: -5rem; transform: rotate(5deg); }
+
+/* Belief section: the birth ball photo as a big polaroid beside the statement */
+.belief-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2.5rem 5rem; align-items: center; }
+.pol-belief { position: relative; width: 19rem; margin-left: 0.5rem; transform: rotate(-3deg); }
+.belief-text { font-family: var(--serif); font-size: 1.65rem; max-width: 38rem; line-height: 1.35; color: var(--turquoise-dark); margin: 0; }
+
+/* Depth: speckled texture on the pale blue sections */
+.sand { background-color: var(--tint); background-image: url("../images/speckle.svg"); background-size: 240px 240px; }
+
+/* Depth: soft shapes behind the cards */
+.areas, #services { position: relative; overflow: hidden; }
+.areas > .wrap, #services > .wrap { position: relative; z-index: 1; }
+.blob { position: absolute; z-index: 0; border-radius: 58% 42% 63% 37% / 45% 55% 45% 55%; }
+.blob-a { width: 36rem; height: 27rem; left: -10rem; top: 3rem; background: var(--tint); }
+.blob-b { width: 28rem; height: 22rem; right: -8rem; bottom: -7rem; background: rgba(227,163,28,.13); border-radius: 45% 55% 40% 60% / 55% 45% 55% 45%; }
+.blob-c { width: 30rem; height: 24rem; right: -6rem; top: 1rem; background: rgba(227,163,28,.13); }
+.blob-d { width: 46rem; height: 34rem; left: -14rem; top: 24rem; background: var(--tint); border-radius: 45% 55% 40% 60% / 55% 45% 55% 45%; }
+
+/* Depth: the client photo crosses the line between the hero and the next section */
+.home-hero { padding-bottom: 6rem; }
+.pol-belief { margin-top: -6.5rem; }
+
+/* Varied layouts */
+.center { text-align: center; }
+
+/* Areas of Support: wide cards stacked and staggered, each with its photo hanging off the outside edge */
+.stack { display: grid; gap: 4rem; margin-top: 2.75rem; }
+.stack-card { position: relative; width: 66%; min-height: 15rem; display: flex; flex-direction: column; justify-content: center; background: #fff; border: 1px solid #d5e3e1; border-top: 3px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); padding: 2.25rem 2.5rem; }
+.stack-card h3 { margin: 0 0 0.6rem; }
+.stack-card p { margin: 0 0 0.9rem; }
+.stack-card.at-left { justify-self: start; margin-left: 2rem; padding-right: 10.5rem; }
+.stack-card.at-right { justify-self: end; margin-right: 2rem; padding-left: 10.5rem; }
+.pol-stack { width: 16rem; top: 50%; }
+.pol-stack.right { right: -8.5rem; transform: translateY(-50%) rotate(4deg); }
+.pol-stack.left { left: -8.5rem; transform: translateY(-50%) rotate(-4deg); }
+
+/* Services: centered heading */
+.svc-head.center { grid-template-columns: 1fr; justify-items: center; }
+.svc-head.center .lead { max-width: 42rem; margin-inline: auto; }
+
+/* FAQ: one narrow centered column */
+.wrap.faq-narrow { display: block; width: min(100% - 2.5rem, 50rem); }
+.faq-narrow h2 { margin-bottom: 1.5rem; }
+
+/* Varied layouts */
+.center { text-align: center; }
+#faq .two-col { grid-template-columns: 21rem minmax(0, 1fr); gap: 2rem 4.5rem; }
+.pol-faq { margin-top: 1rem; }
+
+/* Varied content widths: some sections narrower and centered, with more space at the sides */
+.wrap.w-56 { width: min(100% - 4rem, 56rem); }
+.wrap.w-60 { width: min(100% - 4rem, 60rem); }
+.wrap.w-62 { width: min(100% - 4rem, 62rem); }
+.belief-text { max-width: none; }
+
+/* Closing band: centered */
+.photo-band .wrap { text-align: center; }
+.photo-band p { margin-inline: auto; }
+.photo-band::before { background: rgba(16,47,49,.8); }
+
+/* Meet Amanda: photo stays vertically centered beside the text */
+#about .two-col { align-items: center; }
+
+/* Hero: "More about Amanda" under the headshot caption */
+.hero-more { position: relative; text-align: center; margin: 0.4rem 0 0; }
+
+/* Belief section: the logo larks as a large, tilted watermark over the top right */
+.belief { position: relative; }
+.belief > .wrap { position: relative; z-index: 1; }
+.belief-words { position: relative; }
+.belief-words .belief-text { position: relative; z-index: 1; }
+.birds-mark { position: absolute; z-index: 0; width: 16rem; height: auto; top: -5.5rem; right: -3rem; transform: rotate(-12deg); opacity: 0.16; pointer-events: none; }
+
+.about-title { margin-bottom: 2rem; }
+
+
+/* NICU card: plan name and price on one line, no separate label */
+.pk-nicu .pk-plan { margin-top: 0; padding-top: 0; border-top: 0; }
+.pk-nicu .pk-plan h3 { margin: 0; }
+
+/* "None of these fit?" as a taped note with a gold button, so it stands apart from the package cards */
+.pk-extra { align-items: center; }
+.note-card { position: relative; justify-self: start; background: #fffdf7; padding: 2rem 2rem 1.9rem; transform: rotate(-2deg); box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 14px 30px rgba(22,63,66,.18); max-width: 24rem; }
+.note-card .note-title { font-family: var(--serif); font-size: 1.6rem; color: var(--turquoise-dark); margin: 0 0 0.35rem; }
+.note-card p { margin: 0 0 1.25rem; }
+.button.gold-btn { background: var(--accent); border-color: var(--accent); color: var(--turquoise-dark); font-weight: 600; padding: 0.75rem 1.6rem; }
+.button.gold-btn:hover { background: #cf9214; border-color: #cf9214; color: var(--turquoise-dark); }
+
+/* Handwritten heading for the founder section */
+.hand { font-family: "Dancing Script", "Bradley Hand", cursive; font-weight: 500; font-size: clamp(2.6rem, 4vw, 3.4rem); line-height: 1.1; color: var(--turquoise-dark); letter-spacing: 0; }
+
+.home-hero .hero-photo figcaption { font-family: "Dancing Script", "Bradley Hand", cursive; font-style: normal; font-weight: 500; font-size: 1.9rem; color: var(--turquoise-dark); }
+
+/* Hero: the search heading as an italic subtitle under the big headline */
+.home-hero .display { margin-bottom: 0.6rem; }
+.home-hero h1.hero-sub { text-wrap: wrap; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.6rem; line-height: 1.3; color: var(--turquoise); letter-spacing: 0; margin: 0 0 1.5rem; }
+
+/* Areas of Support: always three across until phone width */
+.areas .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 47.49rem) {
+  .pol-about { position: relative; top: auto; right: auto; display: block; width: min(15rem, 70%); margin: 0 auto 2rem; transform: rotate(3deg); }
+  .belief-grid { grid-template-columns: 1fr; }
+  .home-hero { padding-bottom: 4.5rem; }
+  .belief { padding-top: 0; }
+  .pol-belief { margin-top: -3rem; }
+  .blob { display: none; }
+  .pol-belief { width: min(15rem, 75%); justify-self: center; margin-left: 0; }
+  .offer-grid { grid-template-columns: 1fr; }
+  .offer-grid .cards { grid-template-columns: 1fr; }
+  .pol-offer { justify-self: center; width: min(16rem, 70%); margin-bottom: 1rem; }
+  .svc-head { grid-template-columns: 1fr; }
+  .pol-pkg { justify-self: center; width: min(15rem, 75%); }
+  .pk-grid, .pk-extra, .pk-nicu, .pk-nicu ul { grid-template-columns: 1fr; }
+  .pol-nicu { justify-self: center; width: min(15rem, 75%); margin: 0.5rem 0 1rem; }
+  .stack { gap: 2.5rem; }
+  .stack-card, .stack-card.at-left, .stack-card.at-right { width: 100%; margin: 0; padding: 1.75rem 1.5rem; }
+  .pol-stack, .pol-stack.left, .pol-stack.right { position: relative; top: auto; left: auto; right: auto; width: min(14rem, 70%); margin: 1.5rem auto 0.5rem; transform: rotate(3deg); }
+  #faq .two-col { grid-template-columns: 1fr; }
+  .hero-more { display: none; }
+  .birds-mark { width: 10rem; top: -3.5rem; right: 0; }
+  .note-card { transform: rotate(-1deg); margin: 0.5rem auto 1rem; }
+  .areas .cards { grid-template-columns: 1fr; }
+}
+
+/* ===== Inner pages, 2026-11 redesign ===== */
+/* Page title: white, like the home page opening, with the logo larks as a faint watermark */
+.page-hero { position: relative; overflow: hidden; background: var(--paper); padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(1rem, 2.5vw, 1.75rem); }
+.page-hero::after { content: ""; position: absolute; z-index: 0; width: 16rem; height: 8.1rem; top: 1.25rem; right: 8%; background: url("../images/birds.png") center / contain no-repeat; transform: rotate(-12deg); opacity: 0.16; pointer-events: none; }
+.page-hero > .wrap { position: relative; z-index: 1; }
+.page-hero + section { padding-top: 1.5rem; }
+
+/* Photos as taped polaroids (NICU page) */
+.photo.polaroid { position: relative; background: #fff; padding: 0.55rem 0.55rem 2.1rem; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 14px 30px rgba(22,63,66,.22); margin: 0.5rem 0.5rem 1.5rem; }
+.photo.polaroid img { border-radius: 0; box-shadow: none; }
+
+@media (max-width: 47.49rem) {
+  .page-hero::after { width: 9rem; height: 4.6rem; right: 4%; top: 0.75rem; }
+}
+
+/* ===== Shared layout pieces for inner pages (2026-11 redesign) ===== */
+.wrap.w-48 { width: min(100% - 4rem, 48rem); }
+.wrap.w-56 { width: min(100% - 4rem, 56rem); }
+.wrap.w-60 { width: min(100% - 4rem, 60rem); }
+.wrap.w-62 { width: min(100% - 4rem, 62rem); }
+.center { text-align: center; }
+
+/* Photo beside text; .photo-left / .photo-right decide the side */
+.split-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem 4.5rem; align-items: center; }
+.split-grid.photo-left { grid-template-columns: auto minmax(0, 1fr); }
+.split-grid h2 { margin-top: 0; }
+.split-grid p:last-child { margin-bottom: 0; }
+.pic-side { width: 22rem; }
+.plain-pic { position: relative; }
+.plain-pic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+.pic-side img { aspect-ratio: 1 / 1; }
+.tilt-l { transform: rotate(-3deg); }
+.tilt-r { transform: rotate(3deg); }
+
+/* Title area with a polaroid that hangs down into the next section */
+.hero-split { overflow: visible; padding-bottom: 0; }
+.hero-split::after { right: auto; left: 46%; }
+.pic-hang { width: 22rem; margin: 0 0 -6rem; z-index: 2; }
+.pol-hang { position: relative; width: 19rem; margin: 0 1.5rem -6rem 0; transform: rotate(4deg); z-index: 2; }
+.pic-hang img { aspect-ratio: 1 / 1; }
+.hero-split + .sand { padding-top: 7rem; }
+
+/* Four short items in a row of small cards */
+.help-grid { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.help-grid li { background: #fff; border: 1px solid #d5e3e1; border-top: 3px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem 1.4rem; }
+.help-grid .icon { width: 2.4rem; height: 2.4rem; padding: 0.5rem; border-radius: 50%; background: var(--tint); stroke: var(--accent); fill: none; stroke-width: 1.6; margin-bottom: 0.8rem; }
+.help-grid strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.4rem; line-height: 1.2; color: var(--turquoise-dark); margin-bottom: 0.5rem; }
+.help-grid span { display: block; }
+
+/* A large centered quote with the larks behind it */
+.big-quote { position: relative; margin: 0; text-align: center; }
+.big-quote blockquote { position: relative; z-index: 1; margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.75rem; line-height: 1.4; color: var(--turquoise-dark); }
+.big-quote .birds-mark { top: -3.5rem; right: -4rem; width: 14rem; }
+.big-quote figcaption { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.75rem; text-align: left; }
+.big-quote figcaption img { width: 4rem; height: 4rem; border-radius: 50%; object-fit: cover; }
+.big-quote figcaption > span { display: flex; flex-direction: column; }
+.hand-name { font-family: "Dancing Script", "Bradley Hand", cursive; font-size: 1.7rem; line-height: 1.1; color: var(--turquoise-dark); }
+
+/* Two even columns */
+.two-even { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; align-items: start; }
+.two-even h2 { margin-top: 0; }
+
+/* Closing taped note, centered */
+.closing-note { padding: 4.5rem 0 5rem; }
+.note-card.center-note { margin: 0 auto; text-align: center; max-width: 26rem; transform: rotate(-1.5deg); }
+.note-card .note-phone { margin: 0.9rem 0 0; font-size: 1.05rem; }
+.note-card .note-more { margin: 0.8rem 0 0; }
+
+@media (max-width: 47.49rem) {
+  .split-grid, .split-grid.photo-left, .two-even { grid-template-columns: 1fr; }
+  .split-grid .plain-pic { justify-self: center; width: min(18rem, 85%); margin: 0; }
+  .split-grid.photo-right .plain-pic { order: -1; }
+  .split-grid .pic-hang { margin: 0 auto -4rem; }
+  .split-grid .pol-hang { justify-self: center; width: min(15rem, 75%); margin: 0 auto -4rem; }
+  .hero-split + .sand { padding-top: 5.5rem; }
+  .help-grid { grid-template-columns: 1fr 1fr; }
+  .big-quote blockquote { font-size: 1.45rem; }
+  .big-quote .birds-mark { right: 0; width: 9rem; top: -2.5rem; }
+}
+@media (max-width: 30rem) { .help-grid { grid-template-columns: 1fr; } }
+.quote-section { padding: 5rem 0 4.5rem; }
+
+@media (max-width: 47.49rem) { .wrap, .wrap.w-48, .wrap.w-56, .wrap.w-60, .wrap.w-62 { width: min(100% - 2.5rem, 70rem); } }
+
+/* NICU stages as a path down the page: alternating sides of a thin gold line, handwritten stage names */
+.path-intro { max-width: 40rem; margin: 0.5rem auto 0; }
+.stage-path { position: relative; list-style: none; margin: 3rem auto 0; padding: 0; max-width: 58rem; }
+.stage-path::before { content: ""; position: absolute; top: 0.5rem; bottom: 0.5rem; left: 50%; width: 2px; background: var(--accent); opacity: 0.55; }
+.stage-path li { position: relative; width: 50%; padding: 0 3.25rem 2.75rem 0; text-align: right; }
+.stage-path li:nth-child(even) { margin-left: 50%; padding: 0 0 2.75rem 3.25rem; text-align: left; }
+.stage-path li:last-child { padding-bottom: 0; }
+.stage-path li::after { content: ""; position: absolute; top: 0.85rem; right: -0.45rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+.stage-path li:nth-child(even)::after { right: auto; left: -0.45rem; }
+.stage-name { display: block; font-family: "Dancing Script", "Bradley Hand", cursive; font-size: 2.1rem; line-height: 1.15; color: var(--turquoise-dark); margin-bottom: 0.4rem; }
+.stage-path p { margin: 0; }
+@media (max-width: 47.49rem) {
+  .stage-path::before { left: 0.45rem; }
+  .stage-path li, .stage-path li:nth-child(even) { width: auto; margin-left: 0; padding: 0 0 2.25rem 2.25rem; text-align: left; }
+  .stage-path li::after, .stage-path li:nth-child(even)::after { left: 0; right: auto; }
+}
+.more-link { margin-top: 1rem; }
+.big-quote.left-quote { text-align: left; }
+.big-quote.left-quote figcaption { justify-content: flex-start; }
+.big-quote.left-quote blockquote { font-size: 1.6rem; }
+
+/* Inner pages, 2026-11 redesign layouts */
+.hero-pic { width: 17rem; }
+.hero-pic img { aspect-ratio: 4 / 5; object-position: center 20%; }
+.booking.sand { padding-block: 3rem 4rem; }
+.note-card.contact-note { justify-self: stretch; margin: 0 0 2.5rem; transform: rotate(-1deg); }
+.note-card.contact-note .side-heading { margin-top: 0; }
+.note-card.contact-note .contact-list { margin-bottom: 0; }
+.crisis-note { margin: 0 0 1.75rem; }
+.chips { margin: 0; }
+.resource-group:nth-of-type(even) { background-image: url("../images/speckle.svg"); background-size: 240px 240px; }
+.research-head { display: flex; align-items: center; gap: 2rem; margin-bottom: 1rem; }
+.research-head h2 { margin: 0; }
+.research-pic { width: 11rem; flex: none; }
+.research-pic img { aspect-ratio: 1 / 1; }
+.paper-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 3rem; }
+.paper-cols h3 { margin-top: 1.5rem; }
+#my-research .paper-cols h3 + .paper-list { padding-left: 0; }
+@media (max-width: 47.49rem) {
+  .paper-cols { grid-template-columns: 1fr; }
+  .research-head { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  .hero-pic { width: min(15rem, 70%); }
+}
+.hero-pic { margin: 0 1.25rem 1.25rem 0; }
+.hero-pic::before { content: ""; position: absolute; inset: 1.25rem -1.25rem -1.25rem 1.25rem; border-radius: var(--radius); background: var(--turquoise); opacity: 0.14; }
+.hero-pic img { position: relative; box-shadow: none; }
+.page-hero.birds-left::after { right: auto; left: max(3%, calc(50% - 30rem)); }
+.plain-pic.pic-side { margin: 0 1.25rem 1.25rem 0; }
+.plain-pic.pic-side::before { content: ""; position: absolute; inset: 1.25rem -1.25rem -1.25rem 1.25rem; border-radius: var(--radius); background: var(--turquoise); opacity: 0.14; }
+.plain-pic.pic-side img { position: relative; box-shadow: none; }
+.short-hang { padding-bottom: 2.5rem; }
+.short-hang .pol-hang { margin-bottom: -8.5rem; }
+.short-hang + .sand { padding-top: 4.5rem; }
+@media (max-width: 47.49rem) {
+  .short-hang { padding-bottom: 0; }
+  .short-hang .pol-hang { margin-bottom: -4rem; }
+  .short-hang + .sand { padding-top: 5.5rem; }
+}
+h2.stage-title { font-size: 2.6rem; line-height: 1.15; margin: 0 0 2.5rem; color: var(--turquoise-dark); }
+@media (max-width: 47.49rem) { h2.stage-title { font-size: 2.1rem; margin-bottom: 2rem; } }
+.note-card.stage-note { margin-top: 3rem; margin-bottom: 1rem; }
+.note-card .note-title + .gold-btn { margin-top: 0.75rem; }
+.stage-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 2rem 3.5rem; align-items: center; }
+.stage-wrap .stage-path { margin-top: 1rem; }
+.note-card.stage-note { margin: 0; text-align: center; transform: rotate(3deg); }
+.note-card .tape.side-tape { left: -3rem; top: 42%; margin: 0; transform: rotate(-8deg); }
+@media (max-width: 47.49rem) {
+  .stage-wrap { grid-template-columns: 1fr; }
+  .note-card.stage-note { justify-self: center; max-width: 18rem; margin: 1.5rem auto 0.5rem; transform: rotate(2deg); }
+  .note-card .tape.side-tape { left: 50%; top: -0.8rem; margin-left: -3rem; transform: rotate(-3deg); }
+}
+/* Note overlapping the timeline (replaces the side layout above) */
+.stage-wrap { display: block; position: relative; max-width: 58rem; margin: 0 auto; padding-bottom: 4rem; }
+.note-card.stage-note { position: absolute; width: 15rem; right: calc(50% - 2.25rem); bottom: -1rem; transform: rotate(-4deg); z-index: 3; }
+.note-card .tape.side-tape { left: auto; right: -1.6rem; top: 0.6rem; transform: rotate(40deg); }
+@media (max-width: 47.49rem) {
+  .stage-wrap { padding-bottom: 0; }
+  .note-card.stage-note { position: relative; right: auto; bottom: auto; width: auto; }
+  .note-card .tape.side-tape { right: auto; left: 50%; top: -0.8rem; margin-left: -3rem; transform: rotate(-3deg); }
+}
+@media (min-width: 47.5rem) {
+  .stage-wrap { padding-bottom: 8.5rem; }
+  .note-card.stage-note { bottom: 0; }
+}
+@media (min-width: 47.5rem) {
+  .stage-wrap { padding-bottom: 4rem; }
+  .note-card.stage-note { right: calc(50% + 3rem); bottom: 0; transform: rotate(-3deg); }
+  .note-card .tape.side-tape { right: auto; left: 50%; top: -0.8rem; margin-left: -3rem; transform: rotate(-4deg); }
+}
+@media (min-width: 47.5rem) {
+  .stage-wrap { padding-bottom: 8rem; }
+  .note-card.stage-note { right: calc(50% + 2.5rem); }
+}
+@media (min-width: 47.5rem) {
+  .stage-wrap { padding-bottom: 10rem; }
+  .note-card.stage-note { right: calc(50% + 7rem); bottom: 0; }
+}
+@media (min-width: 47.5rem) {
+  .note-card.stage-note { right: calc(50% + 12rem); transform: rotate(-7deg); }
+}
+.what-is { max-width: 36rem; margin: 0 0 4rem; }
+.what-is h2 { margin-top: 0; }
+.stage-intro { max-width: 40rem; margin: -1.5rem auto 0; }
+@media (max-width: 47.49rem) { .what-is { margin-bottom: 3rem; } .stage-intro { margin-top: -1rem; } }
+/* "What Is a NICU Doula?" as a sticky note (pale marigold) */
+.what-is { background: #fcefc9; padding: 1.75rem 2rem 1.5rem; max-width: 30rem; transform: rotate(-2deg); box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 24px rgba(22,63,66,.14); border-radius: 2px; }
+.what-is h2 { font-size: 1.6rem; margin-bottom: 0.6rem; }
+.what-is p:last-child { margin-bottom: 0; }
+@media (max-width: 47.49rem) { .what-is { transform: rotate(-1deg); padding: 1.5rem 1.5rem 1.25rem; } }
+/* NICU page spacing pass: the sticky note hangs from the title area on the left, the polaroid on the right */
+.short-hang .split-grid { align-items: start; }
+.short-hang .what-is { position: relative; z-index: 2; margin: 2.25rem 0 -6rem 0.5rem; }
+.short-hang + .sand { padding-top: 9rem; }
+.short-hang + .sand .stage-title { margin-bottom: 2rem; }
+.stage-intro { margin: 0 auto; }
+.where-works { padding-block: 1.5rem 2.5rem; }
+@media (max-width: 47.49rem) {
+  .short-hang .what-is { margin: 1.75rem 0 0; }
+  .short-hang + .sand { padding-top: 5.5rem; }
+}
+.short-hang .split-grid { align-items: end; }
+.short-hang .pol-hang { margin-bottom: -7rem; }
+.short-hang .split-grid { align-items: center; }
+.short-hang .pol-hang { margin: 0 1.5rem 0 0; }
+.short-hang + .sand { padding-top: 8rem; }
+.w-60.split-grid { gap: 2.5rem 3.5rem; }
+.w-60.split-grid .pic-side { width: 24rem; }
+.split-grid h2 { margin-bottom: 0.75rem; }
+@media (max-width: 47.49rem) { .short-hang .pol-hang { margin: 0.5rem auto -4rem; } .short-hang + .sand { padding-top: 5.5rem; } }
+
+/* NICU page, full-width bands (2026-11-29, modeled on The NICU Translator's home page) */
+.nicu-page > section { padding: 5.5rem 0; }
+.nicu-page > .page-hero { padding: 4.5rem 0 4rem; overflow: visible; }
+.nicu-hero .split-grid { align-items: center; gap: 2rem 5rem; }
+.nicu-hero .lead { max-width: 34rem; }
+.nicu-pol { position: relative; z-index: 3; width: 21rem; margin: 0 1rem -7rem 0; transform: rotate(4deg); }
+.nicu-pol img { display: block; width: 100%; height: auto; }
+.dark-band { background: var(--turquoise-dark); }
+.nicu-page > .dark-band { padding: 6.5rem 0 6rem; }
+.dark-band .what-is { margin: 0 auto; max-width: 34rem; padding: 2.25rem 2.5rem 2rem; transform: rotate(-2deg); box-shadow: 0 2px 4px rgba(0,0,0,.18), 0 18px 36px rgba(0,0,0,.28); }
+.dark-band .what-is h2 { font-size: 2rem; margin: 0 0 0.75rem; }
+.nicu-page > .stage-section { padding: 6rem 0 5rem; }
+.stage-section .stage-intro { margin: 0 auto; }
+.circled { position: relative; display: inline-block; }
+.circled::after { content: ""; position: absolute; left: -0.45em; right: -0.45em; top: -0.2em; bottom: -0.25em; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' preserveAspectRatio='none'%3E%3Cpath d='M112 7 C156 5 196 20 194 42 C192 66 140 76 96 74 C46 72 6 62 7 40 C8 18 50 5 120 11' fill='none' stroke='%23e3a31c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.nicu-page > .quote-section { padding: 6rem 0; }
+.nicu-page > section:last-child { padding: 5rem 0 5.5rem; }
+@media (max-width: 47.49rem) {
+  .nicu-page > section { padding: 3.5rem 0; }
+  .nicu-page > .page-hero { padding: 2.5rem 0 0; }
+  .nicu-pol { justify-self: center; width: min(15rem, 75%); margin: 1rem auto -4rem; }
+  .nicu-page > .dark-band { padding: 6rem 0 4rem; }
+  .dark-band .what-is { transform: rotate(-1deg); padding: 1.75rem 1.5rem 1.5rem; }
+  .nicu-page > .stage-section { padding: 4rem 0 3.5rem; }
+}
+.nicu-pol { align-self: end; margin-bottom: -8.5rem; }
+.circled { margin: 0 0.3em; }
+.dark-band .what-is p { font-size: 1.2rem; }
+@media (max-width: 47.49rem) { .nicu-pol { margin-bottom: -4rem; } }
+.nicu-page > section h2 { font-size: 2.5rem; line-height: 1.15; margin-bottom: 1rem; }
+.nicu-page .split-grid > div > p, .nicu-page .w-48 > p:not(.more-link), .nicu-page .stage-intro { font-size: 1.25rem; line-height: 1.6; }
+@media (max-width: 47.49rem) { .nicu-page > section h2 { font-size: 2rem; } }
+/* Softer band and a smaller, curled sticky note (Amanda: post-it too big and flat, dark band too dramatic) */
+.dark-band { background-color: #d3e5e2; background-image: url("../images/speckle.svg"); background-size: 240px 240px; }
+.nicu-page > .dark-band { padding: 6rem 0 4.5rem; }
+.dark-band .what-is { max-width: 25rem; padding: 1.75rem 1.9rem 2rem; transform: rotate(-3deg);
+  background: linear-gradient(170deg, #fdf2cf 0%, #fbeabb 70%, #f6df9f 100%);
+  border-radius: 2px 2px 2px 2px / 2px 2px 14px 2px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 6px 14px 18px -6px rgba(22,63,66,.35); }
+.dark-band .what-is::after { content: ""; position: absolute; right: 0; bottom: 0; width: 2.6rem; height: 2.6rem;
+  background: linear-gradient(135deg, rgba(0,0,0,0) 50%, #eed38a 50%, #f8e6b0 100%); box-shadow: -2px -2px 4px rgba(0,0,0,.06); }
+.dark-band .what-is { position: relative; }
+.dark-band .what-is h2 { font-size: 1.7rem; }
+.dark-band .what-is p { font-size: 1.1rem; }
+@media (max-width: 47.49rem) { .dark-band .what-is { transform: rotate(-2deg); } }
+/* Sticky note, third pass: tape, handwritten heading, checklist, larks doodle */
+.dark-band .what-is::after { content: none; }
+.dark-band .what-is { max-width: 27rem; padding: 2.4rem 2.2rem 2rem; background: #fcefc6; border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 16px 28px -10px rgba(22,63,66,.4); }
+.dark-band .what-is h2 { font-family: "Dancing Script", cursive; font-weight: 500; font-size: 2.3rem; color: var(--turquoise-dark); margin: 0 0 0.75rem; }
+.dark-band .what-is > p:first-of-type { font-size: 1.15rem; margin-bottom: 0.9rem; }
+.checks { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.25rem; }
+.checks li { position: relative; padding-left: 1.9rem; font-size: 1.25rem; color: var(--turquoise-dark); }
+.checks li::before { content: ""; position: absolute; left: 0; top: 0.2em; width: 1.3rem; height: 1.1rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath d='M2 12 C5 14 8 17 10 20 C14 12 19 6 24 2' fill='none' stroke='%23e3a31c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.dark-band .what-is .more-link { margin: 0; font-size: 1.05rem; }
+.note-larks { position: absolute; right: 1rem; bottom: -0.4rem; width: 4.5rem; height: auto; opacity: 0.35; transform: rotate(-10deg); pointer-events: none; }
+@media (max-width: 47.49rem) { .checks { grid-template-columns: 1fr; } .note-larks { display: none; } }
+.dark-band .what-is { max-width: 30rem; }
+.checks { grid-template-columns: auto auto; justify-content: start; gap: 0.5rem 2rem; }
+.checks li { white-space: nowrap; }
+@media (max-width: 47.49rem) { .checks { grid-template-columns: 1fr; } }
+/* "What Is a NICU Doula?" as open, centered text on the band (no note card) */
+.what-is-open { max-width: 40rem; margin: 0 auto; text-align: center; }
+.what-is-open h2 { margin-top: 0; }
+.what-is-open p { font-size: 1.3rem; line-height: 1.6; }
+.what-is-open .more-link { font-size: 1.1rem; margin: 1.25rem 0 0; }
+.nicu-page > .dark-band { padding: 7.5rem 0 5rem; }
+@media (max-width: 47.49rem) { .nicu-page > .dark-band { padding: 5.5rem 0 3.5rem; } .what-is-open p { font-size: 1.15rem; } }
+
+/* Loss and abortion support page (2026-11-29): one centered column, roomy bands, no cards */
+.loss-page > section { padding: 5rem 0; }
+.loss-page > .loss-hero { padding: 4.5rem 0 4rem; }
+.loss-hero h1 { margin-bottom: 1.25rem; }
+.loss-note { margin: 1.25rem 0 0; padding-left: 1.25rem; border-left: 2px solid var(--accent); font-size: 1.1rem; }
+.loss-contact { display: flex; align-items: center; gap: 0.5rem 1.25rem; flex-wrap: wrap; margin-top: 2rem; }
+.loss-contact .phone, .loss-close .phone { margin: 0; font-size: 1.05rem; }
+.loss-band h2 { font-size: 2.2rem; margin: 0 0 1rem; }
+.loss-band p { font-size: 1.2rem; line-height: 1.6; }
+.soft-list { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.65rem; }
+.soft-list li { position: relative; padding-left: 1.6rem; font-size: 1.2rem; }
+.soft-list li::before { content: ""; position: absolute; left: 0.2rem; top: 0.62em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+.loss-page > .loss-close { padding: 3.5rem 0 4rem; }
+.loss-close .phone { margin-top: 0.75rem; }
+@media (max-width: 47.49rem) {
+  .loss-page > section { padding: 3.5rem 0; }
+  .loss-page > .loss-hero { padding: 2.5rem 0 3rem; }
+  .loss-band h2 { font-size: 1.9rem; }
 }
