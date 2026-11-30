@@ -1211,3 +1211,9 @@ h2.stage-title { font-size: 2.6rem; line-height: 1.15; margin: 0 0 2.5rem; color
 .res-hero .lead { max-width: 44rem; }
 .res-hero + .crisis-band { padding: 2.25rem 0; }
 @media (max-width: 47.49rem) { .res-hero + .crisis-band { padding: 2rem 0; } }
+
+/* Phones: keep side photos at their stacked size (the w-60 width above was overriding it and pushing the page wider than the screen) */
+@media (max-width: 47.49rem) {
+  .split-grid, .split-grid.photo-left { grid-template-columns: minmax(0, 1fr); }
+  .split-grid .plain-pic, .w-60.split-grid .pic-side { width: min(18rem, 85%); }
+}
