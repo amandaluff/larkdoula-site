@@ -1301,3 +1301,59 @@ h2.stage-title { font-size: 2.6rem; line-height: 1.15; margin: 0 0 2.5rem; color
   .hq-author-box img { width: 7rem; height: 7rem; }
   .hq-toc { padding: 1.4rem 1.4rem 1.2rem; }
 }
+
+/* Email sign-up for the question sheet (Kit form) on the hospital questions page.
+   Kit's own style block is left out of the page; these rules do the whole look. */
+.hq-signup { clear: both; margin: 2.5rem 0 1rem; padding: 1.6rem 1.75rem 1.1rem; background: var(--tint); border-radius: 10px; }
+.hq-signup-title { margin: 0 0 0.9rem; font-size: 1.4rem; font-weight: 600; line-height: 1.3; color: var(--turquoise-dark); }
+.hq-signup .formkit-form { margin: 0; }
+.hq-signup .formkit-fields { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.hq-signup .formkit-field { flex: 1 1 15rem; }
+.hq-signup .formkit-input { width: 100%; padding: 0.7rem 0.95rem; font-family: var(--serif); font-size: 1.2rem; color: var(--ink); background: var(--paper); border: 1px solid var(--field-border); border-radius: 999px; }
+.hq-signup .formkit-input::placeholder { color: var(--muted); opacity: 1; }
+.hq-signup .formkit-input:focus-visible { outline: 2px solid var(--turquoise); outline-offset: 1px; border-color: var(--turquoise); }
+.hq-signup .formkit-submit { position: relative; flex: 0 0 auto; padding: 0.7rem 1.5rem 0.75rem; font-family: var(--sans); font-size: 1.25rem; font-weight: 500; line-height: 1.2; color: #fff; background: var(--turquoise); border: 1.5px solid var(--turquoise); border-radius: 999px; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.hq-signup .formkit-submit:hover { background: var(--turquoise-dark); border-color: var(--turquoise-dark); }
+.hq-signup .formkit-spinner { display: none; }
+.hq-signup .formkit-submit[data-active] .formkit-spinner { display: flex; position: absolute; inset: 0; align-items: center; justify-content: center; gap: 0.3rem; }
+.hq-signup .formkit-submit[data-active] .formkit-spinner > div { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #fff; opacity: 0.6; }
+.hq-signup .formkit-submit[data-active] .formkit-spinner ~ span { visibility: hidden; }
+.hq-signup .formkit-alert { list-style: none; margin: 0 0 0.75rem; padding: 0.6rem 0.9rem; border-radius: 8px; font-size: 1.1rem; }
+.hq-signup .formkit-alert:empty { display: none; }
+.hq-signup .formkit-alert-error { background: #fdecea; color: #8a1f11; }
+.hq-signup .formkit-alert-success { background: var(--paper); color: var(--turquoise-dark); }
+.hq-signup .formkit-powered-by-convertkit-container { margin-top: 0.6rem; text-align: right; }
+.hq-signup .formkit-powered-by-convertkit { font-size: 0.95rem; color: var(--muted); }
+@media (max-width: 47.49rem) {
+  .hq-signup { padding: 1.4rem 1.25rem 1rem; }
+  .hq-signup .formkit-submit { flex: 1 1 100%; }
+}
+/* Square post-it overlapping the right edge of the "In this article" box, tilted; it links down to the sign-up
+   after question 25. The box keeps extra right padding so the note never covers its text.
+   Phones: the note tucks under the box's lower right corner instead. */
+.hq-toc-row { clear: both; position: relative; margin: 2.5rem 0 1rem; }
+.hq-toc-row .hq-toc { margin: 0; padding-right: 9rem; }
+.hq-postit { position: absolute; z-index: 2; top: 50%; right: -5.5rem; width: 12.5rem; height: 12.5rem; margin-top: -6.25rem; padding: 0.9rem 1rem;
+  display: flex; flex-direction: column; justify-content: center; text-align: left;
+  background: #fcefc6; border-radius: 2px; transform: rotate(5deg);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 14px 22px -10px rgba(22,63,66,.4); }
+.hq-postit p { margin: 0; font-size: 1.05rem; line-height: 1.3; color: var(--turquoise-dark); }
+.hq-postit .hq-postit-title { font-family: "Dancing Script", cursive; font-weight: 500; font-size: 1.5rem; line-height: 1.1; margin-bottom: 0.35rem; }
+.hq-postit .hq-postit-link { margin-top: 0.5rem; font-size: 1rem; }
+@media (min-width: 76rem) {
+  .hq-toc-row .hq-toc { padding-right: 10rem; }
+  .hq-postit { right: -7rem; width: 15rem; height: 15rem; margin-top: -7.5rem; padding: 1.3rem 1.5rem; }
+  .hq-postit p { font-size: 1.15rem; }
+  .hq-postit .hq-postit-title { font-size: 1.85rem; }
+  .hq-postit .hq-postit-link { font-size: 1.1rem; }
+}
+/* Medium-narrow windows: less of the note hangs outside, so it stays clear of the window edge */
+@media (min-width: 47.5rem) and (max-width: 58rem) {
+  .hq-toc-row .hq-toc { padding-right: 11rem; }
+  .hq-postit { right: -2.5rem; }
+}
+@media (max-width: 47.49rem) {
+  .hq-toc-row .hq-toc { padding-right: 1.4rem; padding-bottom: 2.5rem; }
+  .hq-postit { position: relative; top: auto; right: auto; display: flex; margin: -2rem 0.5rem 0 auto; width: 11rem; height: 11rem; transform: rotate(4deg); }
+}
+.hq-signup { scroll-margin-top: 8rem; }
