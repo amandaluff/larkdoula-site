@@ -18,5 +18,11 @@ Put these files in this folder, with exactly these names:
 | `nicu-colostrum.jpg` | NICU page (after "How I can help") | Amanda's hand holding two syringes of colostrum |
 | `research-waterbirth.jpg` | Research index + waterbirth article | Article photo |
 | `research-doula-evidence.jpg` | Research index + doula evidence article | Article photo |
+| `pregnant-holding-hands.jpg` | Questions to Ask Your Birth Hospital (title area) | Stock: pregnant person's hand on belly, holding a partner's hand. 700px square polaroid |
+| `hospital-prenatal-visit.jpg` | Questions to Ask Your Birth Hospital (Who will take care of me?) | Stock: doctor using a handheld fetal monitor on a pregnant patient's belly. 700px square polaroid |
+| `hospital-cesarean-partner.jpg` | Questions to Ask Your Birth Hospital (Who can be with me?) | Stock: parent and newborn cheek to cheek in a cesarean, partner smiling. 700px square polaroid |
+| `hospital-bottle.jpg` | Questions to Ask Your Birth Hospital (extra care) | Stock: gloved hand bottle-feeding a newborn. 700px square polaroid |
+| `hospital-breastfeeding.jpg` | Questions to Ask Your Birth Hospital (feeding) | Stock: newborn with a bow breastfeeding in a hospital bed. 700px square polaroid |
+| `hospital-big-sister.jpg` | Questions to Ask Your Birth Hospital (hospitals) | Stock: big sister meeting the newborn, parent in scrubs. 700px square polaroid |
 
 Photos display well at about 1600 pixels on the long side; larger files only slow the page down.
