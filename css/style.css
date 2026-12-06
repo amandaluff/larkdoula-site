@@ -1217,3 +1217,87 @@ h2.stage-title { font-size: 2.6rem; line-height: 1.15; margin: 0 0 2.5rem; color
   .split-grid, .split-grid.photo-left { grid-template-columns: minmax(0, 1fr); }
   .split-grid .plain-pic, .w-60.split-grid .pic-side { width: min(18rem, 85%); }
 }
+
+/* Resources dropdown in the menu (2026-12-05): Community Resource Guide and Questions to Ask Your Birth Hospital.
+   Opens on hover or keyboard focus on computers, and with the small arrow button on phones (js/site.js). */
+.nav-bar .has-sub { position: relative; display: flex; align-items: center; }
+.nav-bar ul a.in-section { color: var(--turquoise); border-bottom-color: var(--accent); }
+.sub-toggle { width: 1.6rem; height: 2rem; margin-left: 0.15rem; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+.sub-toggle::before { content: ""; position: absolute; left: 50%; top: 45%; width: 0.45rem; height: 0.45rem; margin-left: -0.25rem; border-right: 2px solid var(--turquoise); border-bottom: 2px solid var(--turquoise); transform: translateY(-50%) rotate(45deg); transition: transform 0.2s ease; }
+.has-sub.open .sub-toggle::before { transform: translateY(-20%) rotate(225deg); }
+.nav-bar ul.sub { display: none; position: absolute; top: 100%; right: 0; z-index: 60; min-width: 17rem; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0.5rem 0; background: #fff; border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: var(--radius); box-shadow: 0 14px 30px rgba(22,63,66,.18); }
+.nav-bar ul.sub li { display: block; }
+.nav-bar ul.sub a { display: block; font-size: 1.2rem; line-height: 1.3; padding: 0.55rem 1.25rem; border-bottom: 0; white-space: nowrap; }
+.nav-bar ul.sub a:hover, .nav-bar ul.sub a:focus-visible { background: var(--tint); }
+.nav-bar ul.sub a[aria-current] { color: var(--turquoise); border-bottom: 0; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.3em; }
+@media (hover: hover) { .has-sub:hover > ul.sub { display: flex; } }
+.has-sub:has(:focus-visible) > ul.sub, .has-sub.open > ul.sub { display: flex; }
+@media (max-width: 47.49rem) { .nav-bar ul.sub { right: -0.5rem; min-width: 16rem; } .nav-bar ul.sub a { white-space: normal; } }
+
+/* Questions to Ask Your Birth Hospital (2026-12-05): a blog-style article like the research articles.
+   One reading column, numbered questions (the count runs through the whole article), and same-size
+   taped polaroids set into the text, alternating sides. */
+.hq-article .crumb { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.hq-article .crumb a { text-decoration: none; }
+.hq-article .crumb a::before { content: "\2190  "; content: "\2190  " / ""; }
+.hq-article .article-header h1 { margin-bottom: 0.5rem; }
+.hq-post { counter-reset: q; }
+.hq-post::after { content: ""; display: block; clear: both; }
+.hq-post h2 { clear: both; font-size: 2.1rem; line-height: 1.2; color: var(--turquoise-dark); margin: 3.5rem 0 1rem; scroll-margin-top: 8rem; }
+.hq-post h2::after { content: ""; display: block; width: 3rem; height: 3px; margin-top: 0.8rem; background: var(--accent); border-radius: 2px; }
+.hq-post p, .hq-post li { font-size: 1.3rem; line-height: 1.6; }
+/* Numbered questions */
+.q-list { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.q-list > li { display: flow-root; counter-increment: q; position: relative; padding-left: 3.4rem; margin: 0 0 2rem; }
+.q-list > li::before { content: counter(q); position: absolute; left: 0; top: 0.05rem; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 2px solid var(--accent); background: #fff; color: var(--turquoise-dark); font-family: var(--serif); font-size: 1.25rem; line-height: 2.05rem; text-align: center; }
+.q-list h3 { font-size: 1.45rem; line-height: 1.3; color: var(--turquoise-dark); margin: 0 0 0.5rem; text-wrap: pretty; max-width: none; }
+.q-list p { margin: 0 0 0.9rem; }
+.q-list p:last-child { margin-bottom: 0; }
+/* Polaroids set into the text: all one size */
+.hq-float { position: relative; z-index: 1; width: 15rem; margin: 0.75rem 0 1.5rem; }
+.hq-float img, .hq-float .hq-ph { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; }
+.hq-float.float-right { float: right; margin-left: 2.25rem; margin-right: -5rem; }
+.hq-float.float-left { float: left; margin-right: 2.25rem; margin-left: -5rem; }
+.hq-ph { display: flex !important; align-items: center; justify-content: center; text-align: center; padding: 1.25rem; box-sizing: border-box; border: 2px dashed #b9cfcc; background: var(--tint); color: var(--turquoise-dark); font-size: 1.05rem; line-height: 1.35; }
+/* "In this article" box */
+.hq-toc { clear: both; margin: 2.5rem 0 1rem; padding: 1.6rem 2rem 1.4rem; border-radius: var(--radius); background-color: var(--tint); background-image: url("../images/speckle.svg"); background-size: 240px 240px; }
+.hq-toc-title { font-family: var(--serif); font-size: 1.5rem !important; color: var(--turquoise-dark); margin: 0 0 0.5rem; }
+.hq-toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+.hq-toc li { position: relative; padding-left: 1.3rem; font-size: 1.25rem !important; line-height: 1.45; }
+.hq-toc li::before { content: ""; position: absolute; left: 0.1rem; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
+/* Notes and the NICU levels */
+.hq-aside { clear: none; margin: 1.5rem 0 0; padding-left: 1.25rem; border-left: 2px solid var(--accent); }
+.hq-pull { font-family: var(--serif); font-style: italic; font-size: 1.6rem !important; line-height: 1.4 !important; color: var(--turquoise-dark); margin: 0.5rem 0 1rem; }
+.hq-levels { list-style: none; margin: 0.75rem 0 1rem; padding: 0; display: grid; gap: 0.75rem; }
+.hq-levels li { position: relative; padding-left: 1.4rem; font-size: 1.2rem; line-height: 1.55; }
+.hq-levels li::before { content: ""; position: absolute; left: 0.15rem; top: 0.62em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+.hq-levels strong { color: var(--turquoise-dark); font-weight: 600; }
+/* About the author box, before the hospital section */
+.hq-author-box { clear: both; display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem 2rem; align-items: start; position: relative; margin: 3.5rem 0 1rem; padding: 2.25rem 2.25rem 2rem; background: #fffdf7; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 14px 30px rgba(22,63,66,.18); }
+.hq-author-box .tape { transform: rotate(-3deg); }
+.hq-author-box img { width: 9rem; height: 9rem; border-radius: 50%; object-fit: cover; object-position: center 20%; }
+.hq-author-box h2 { margin: 0 0 0.6rem; font-family: "Dancing Script", "Bradley Hand", cursive; font-weight: 500; font-size: 2.3rem; }
+.hq-close-note { clear: both; margin: 3.5rem auto 1.5rem; max-width: 30rem; text-align: center; }
+.hq-close-note .note-title { text-wrap: balance; margin-bottom: 1rem; }
+.hq-author-box h2::after { display: none; }
+.hq-author-box p { font-size: 1.2rem; line-height: 1.55; margin: 0 0 0.75rem; }
+.hq-author-box .hq-cta { margin: 1rem 0 0; }
+/* Hospitals */
+.hq-post h2 + .hq-float + p, .hq-post h3 { scroll-margin-top: 8rem; }
+.hq-post > h3 { font-size: 1.45rem; margin: 1.75rem 0 0.4rem; }
+.hq-post > h3 a { color: var(--turquoise-dark); }
+.hq-article .article-footer { clear: both; margin-top: 3rem; }
+@media (max-width: 64rem) {
+  .hq-float.float-right { margin-right: 0; }
+  .hq-float.float-left { margin-left: 0; }
+}
+@media (max-width: 47.49rem) {
+  .hq-float, .hq-float.float-right, .hq-float.float-left { float: none; display: block; width: min(14rem, 70%); margin: 1.25rem auto 1.75rem; }
+  .hq-post h2 { font-size: 1.85rem; margin-top: 2.75rem; }
+  .q-list > li { padding-left: 2.9rem; }
+  .q-list > li::before { width: 2rem; height: 2rem; font-size: 1.1rem; line-height: 1.75rem; }
+  .q-list h3 { font-size: 1.3rem; }
+  .hq-author-box { grid-template-columns: 1fr; justify-items: start; padding: 1.75rem 1.5rem; }
+  .hq-author-box img { width: 7rem; height: 7rem; }
+  .hq-toc { padding: 1.4rem 1.4rem 1.2rem; }
+}

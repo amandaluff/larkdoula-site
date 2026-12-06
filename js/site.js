@@ -169,3 +169,31 @@
   window.addEventListener('resize', mark);
   mark();
 })();
+
+// Resources dropdown in the menu: the small arrow button opens and closes it (hover and keyboard focus open it too, in css/style.css)
+(function () {
+  var toggles = document.querySelectorAll('.sub-toggle');
+  if (!toggles.length) return;
+  function closeAll(except) {
+    for (var i = 0; i < toggles.length; i++) {
+      var li = toggles[i].parentNode;
+      if (li !== except) { li.classList.remove('open'); toggles[i].setAttribute('aria-expanded', 'false'); }
+    }
+  }
+  for (var i = 0; i < toggles.length; i++) {
+    toggles[i].addEventListener('click', function (e) {
+      var li = this.parentNode;
+      var open = !li.classList.contains('open');
+      closeAll(li);
+      li.classList.toggle('open', open);
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      e.stopPropagation();
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.has-sub')) closeAll(null);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAll(null);
+  });
+})();
