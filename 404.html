@@ -31,16 +31,15 @@
   </script>
   <!-- Records taps on the phone number, email address and call buttons (see js/site.js) -->
   <script defer src="/js/site.js?v=47"></script>
-  <!-- Loads Google Analytics and the Meta Pixel (PageView only) after the page has appeared, so on slow phones the photo and text don't wait on them. The same code is in every page. -->
+  <!-- Loads Google Analytics after the page has appeared, so on slow phones the photo and text don't wait on them. The same code is in every page. -->
   <script>
     window.addEventListener('load', function () {
-      // Automated browsers (crawlers, ad checkers, speed tests) don't load either script, so they aren't counted.
+      // Automated browsers (crawlers, ad checkers, speed tests) don't load it, so they aren't counted.
       if (navigator.webdriver || /HeadlessChrome|Lighthouse|bot|crawl|spider/i.test(navigator.userAgent)) return;
       var ga = document.createElement('script');
       ga.async = true;
       ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-CBC3Q89SKQ';
       document.head.appendChild(ga);
-      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '28181774864834951'); fbq('track', 'PageView');
     });
   </script>
 </head>
