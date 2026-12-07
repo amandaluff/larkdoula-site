@@ -6,6 +6,8 @@
      booking_click        someone clicks a Book a Free Call button (goes to the booking calendar on the
                           Contact page) or the link to the Google booking page
      inquiry_form_submit  the message form on the Contact page is sent successfully
+     download_signup      someone signs up through a Kit download form (Kit says the sign-up went
+                          through); download_name says which download. The email address is never sent.
    Each click event also says where the link was: header, footer, or page. */
 (function () {
   var PHONE = 'tel:+14142853445';
@@ -31,6 +33,15 @@
     } else if (/(^|\/)contact#book$/.test(href) || /^https:\/\/calendar\.app\.google\//.test(href)) {
       send('booking_click', { link_location: where(a) });
     }
+  });
+
+  /* Kit download forms: Kit's script fires ckjs:submission:complete after a sign-up goes through.
+     Add each new download's Kit form id here. */
+  var DOWNLOADS = { '10293237': 'hospital_questions' };
+  document.addEventListener('ckjs:submission:complete', function (e) {
+    var form = e.target.closest && e.target.closest('form[data-sv-form]');
+    var id = form ? form.getAttribute('data-sv-form') : '';
+    send('download_signup', { download_name: DOWNLOADS[id] || 'kit_form_' + id });
   });
 
   /* Inquiry form: send it in the background, then show the thank-you message in its place.
