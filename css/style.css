@@ -1363,3 +1363,15 @@ h2.stage-title { font-size: 2.6rem; line-height: 1.15; margin: 0 0 2.5rem; color
 .nicu-credential img { width: 140px; height: auto; flex: none; }
 .what-is-open .nicu-credential p { font-size: 1.2rem; margin: 0; }
 @media (max-width: 47.49rem) { .nicu-credential { flex-direction: column; text-align: center; gap: 0.75rem; } .nicu-credential img { width: 125px; } .what-is-open .nicu-credential p { font-size: 1.1rem; } }
+
+/* Why Lark: full-width card under Meet Amanda */
+.why-lark { margin-top: 1.75rem; padding: 1.75rem 2.75rem 2rem; text-align: center; background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); border-top: 3px solid var(--accent); position: relative; }
+.why-lark .why-birds { width: 4.5rem; height: auto; opacity: 0.55; display: block; margin: 0 auto 0.25rem; }
+.why-lark h3.hand { color: var(--turquoise); margin: 0 0 0.6rem; font-size: clamp(1.9rem, 2.8vw, 2.3rem); }
+.why-lark p { max-width: 46rem; margin: 0 auto; }
+@media (max-width: 47.49rem) { .why-lark { padding: 1.75rem 1.5rem; } }
+
+/* Article author box with photo */
+.author-box:has(.author-photo) { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem 1.75rem; align-items: start; }
+.author-box .author-photo { width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; }
+@media (max-width: 47.49rem) { .author-box:has(.author-photo) { grid-template-columns: 1fr; } .author-box .author-photo { width: 6rem; height: 6rem; } }
